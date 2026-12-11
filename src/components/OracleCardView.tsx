@@ -1,0 +1,44 @@
+import type { OracleCard } from '../types'
+
+interface Props {
+  card: OracleCard
+  flipped: boolean
+  onFlip: () => void
+}
+
+const SPHERE_LABEL: Record<OracleCard['sphere'], string> = {
+  hearth: 'Hearth',
+  stewardship: 'Stewardship',
+  trials: 'Trials',
+  legacy: 'Legacy',
+}
+
+/** A single oracle card with a real 3D flip: ember back, revealed face. */
+export default function OracleCardView({ card, flipped, onFlip }: Props) {
+  return (
+    <div
+      className={`oracle-flip${flipped ? ' flipped' : ''}`}
+      onClick={onFlip}
+      role="button"
+      tabIndex={0}
+      aria-label={flipped ? `Card revealed: ${card.name}` : 'Tap to reveal the card'}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') onFlip()
+      }}
+    >
+      <div className="oracle-flip-inner">
+        <div className="oracle-face oracle-face-back">
+          <div className="oracle-ember">🔥</div>
+          <p className="oracle-back-text">SincerelySovereign</p>
+          <p className="oracle-back-sub">Tap to reveal</p>
+        </div>
+        <div className="oracle-face oracle-face-front">
+          <p className="oracle-sphere">{SPHERE_LABEL[card.sphere]} · {card.archetype}</p>
+          <h3 className="oracle-name">{card.name}</h3>
+          <div className="oracle-rule" />
+          <p className="oracle-proverb">“{card.shortMeaning}”</p>
+        </div>
+      </div>
+    </div>
+  )
+}
