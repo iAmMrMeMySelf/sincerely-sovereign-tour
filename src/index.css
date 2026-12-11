@@ -219,7 +219,7 @@ main { flex: 1; }
     linear-gradient(170deg, #17181f 0%, #101116 60%, #0c0d12 100%);
   border: 1px solid rgba(217, 164, 95, 0.5);
   box-shadow: inset 0 0 0 3px #0c0d12, inset 0 0 0 4px rgba(217, 164, 95, 0.3), 0 6px 18px rgba(0, 0, 0, 0.4);
-  border-radius: 0.65rem; padding: 1.1rem 1rem; text-align: center;
+  border-radius: 0.65rem; padding: 0; overflow: hidden; text-align: center;
 }
 .sphere-card h3 { margin: 0 0 0.25rem; font-size: 1rem; }
 .sphere-card p { margin: 0; font-size: 0.9rem; color: #d6d3d1; }
@@ -255,7 +255,18 @@ main { flex: 1; }
     linear-gradient(170deg, #17181f 0%, #101116 60%, #0c0d12 100%);
   border: 1px solid rgba(217, 164, 95, 0.5); border-left: 1px solid rgba(217, 164, 95, 0.5);
   box-shadow: inset 0 0 0 3px #0c0d12, inset 0 0 0 4px rgba(217, 164, 95, 0.3), 0 6px 18px rgba(0, 0, 0, 0.4);
-  border-radius: 0.65rem; text-align: center; padding: 1.25rem 1.35rem;
+  border-radius: 0.65rem; text-align: center; padding: 0; overflow: hidden;
+}
+.plate-art-wrap { display: block; overflow: hidden; border-bottom: 1px solid rgba(217, 164, 95, 0.45); }
+.plate-art {
+  display: block; width: 100%; object-fit: cover; object-position: center 32%;
+  animation: chamber-breathe 26s ease-in-out infinite alternate;
+}
+.pillar-art { aspect-ratio: 16 / 9; }
+.sphere-art { aspect-ratio: 4 / 5; }
+.plate-body { padding: 1.1rem 1.35rem 1.25rem; }
+@media (prefers-reduced-motion: reduce) {
+  .plate-art { animation: none; }
 }
 .entry-card.dark-card h3 { color: #fde68a; }
 .entry-card.dark-card .entry-text { color: #d6d3d1; }

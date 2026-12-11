@@ -1,7 +1,7 @@
 import { TOUR_STAGES, WAYPOINTS } from '../data/journey'
 import { ORACLE_CARDS, SPHERES } from '../data/deck'
 import { CREED_MOTTO, FAMILY_NAME, PILLARS } from '../data/bible'
-import { CHAMBER_ART } from '../assets/art'
+import { CHAMBER_ART, PILLAR_ART, SPHERE_ART } from '../assets/art'
 
 export type View =
   | 'home'
@@ -116,9 +116,14 @@ export default function Home({ goTo }: Props) {
         <div className="entry-list">
           {PILLARS.map((p) => (
             <article className="entry-card dark-card" key={p.id}>
-              <h3>{p.name}</h3>
-              <p className="entry-meta">{p.subtitle}</p>
-              <p className="entry-text">{p.description}</p>
+              <span className="plate-art-wrap">
+                <img className="plate-art pillar-art" src={PILLAR_ART[p.id]} alt="" loading="lazy" />
+              </span>
+              <div className="plate-body">
+                <h3>{p.name}</h3>
+                <p className="entry-meta">{p.subtitle}</p>
+                <p className="entry-text">{p.description}</p>
+              </div>
             </article>
           ))}
         </div>
@@ -133,10 +138,15 @@ export default function Home({ goTo }: Props) {
         <div className="spheres">
           {SPHERES.map((s) => (
             <div className="sphere-card" key={s.id}>
-              <h3>{s.label}</h3>
-              <p>
-                {ORACLE_CARDS.filter((c) => c.sphere === s.id).length} cards — {s.blurb}
-              </p>
+              <span className="plate-art-wrap">
+                <img className="plate-art sphere-art" src={SPHERE_ART[s.id]} alt="" loading="lazy" />
+              </span>
+              <div className="plate-body">
+                <h3>{s.label}</h3>
+                <p>
+                  {ORACLE_CARDS.filter((c) => c.sphere === s.id).length} cards — {s.blurb}
+                </p>
+              </div>
             </div>
           ))}
         </div>
