@@ -1,6 +1,7 @@
 import { TOUR_STAGES, WAYPOINTS } from '../data/journey'
 import { ORACLE_CARDS, SPHERES } from '../data/deck'
 import { CREED_MOTTO, FAMILY_NAME, PILLARS } from '../data/bible'
+import { CHAMBER_ART } from '../assets/art'
 
 export type View =
   | 'home'
@@ -96,10 +97,15 @@ export default function Home({ goTo }: Props) {
               className="chamber-card"
               onClick={() => goTo(c.id)}
             >
-              <span className="chamber-medallion" aria-hidden="true">{c.glyph}</span>
-              <span className="chamber-status">{c.status}</span>
-              <span className="chamber-title">{c.title}</span>
-              <span className="chamber-blurb">{c.blurb}</span>
+              <span className="chamber-art-wrap">
+                <img className="chamber-art" src={CHAMBER_ART[c.id]} alt="" loading="lazy" />
+              </span>
+              <span className="chamber-body">
+                <span className="chamber-medallion" aria-hidden="true">{c.glyph}</span>
+                <span className="chamber-status">{c.status}</span>
+                <span className="chamber-title">{c.title}</span>
+                <span className="chamber-blurb">{c.blurb}</span>
+              </span>
             </button>
           ))}
         </div>
