@@ -17,51 +17,59 @@ interface Props {
   goTo: (view: View) => void
 }
 
-const CHAMBERS: { id: View; title: string; blurb: string; status: string }[] = [
+const CHAMBERS: { id: View; title: string; blurb: string; status: string; glyph: string }[] = [
   {
     id: 'oracle',
+    glyph: '✦',
     title: 'Daily Oracle',
     blurb: 'Draw from the twenty-four cards of the Oracle Deck of Alignment. No card repeats until the deck is spent.',
     status: 'Open',
   },
   {
     id: 'bible',
+    glyph: '❦',
     title: 'Family Bible',
     blurb: 'Six chambers for the household record — pillars, lineage, covenants, and the living archive. Export it as one keepsake page.',
     status: 'Open',
   },
   {
     id: 'journey',
+    glyph: '♜',
     title: 'The Journey',
     blurb: 'Five stages from the threshold to the sanctuary, and the four waypoints of the Desert Journey.',
     status: 'Open',
   },
   {
     id: 'journal',
+    glyph: '✎',
     title: 'Journal',
     blurb: 'Every oracle draw and reflection, gathered in order.',
     status: 'Being built',
   },
   {
     id: 'rituals',
+    glyph: '☾',
     title: 'Rituals',
     blurb: 'The evening Examen, the Covenant Anniversary Rite, and the household ceremonies.',
     status: 'Being built',
   },
   {
     id: 'deck',
+    glyph: '❖',
     title: 'Deck',
     blurb: 'Walk all twenty-four cards sphere by sphere.',
     status: 'Being built',
   },
   {
     id: 'profiles',
+    glyph: '⚜',
     title: 'Profiles',
     blurb: 'Each member of the household — their pillar, their seal, their place in the lineage.',
     status: 'Being built',
   },
   {
     id: 'sanctuary',
+    glyph: '⌂',
     title: 'Sanctuary',
     blurb: 'The quiet room: the Hearth Keeper’s dashboard and the peace of the household at a glance.',
     status: 'Being built',
@@ -88,6 +96,7 @@ export default function Home({ goTo }: Props) {
               className="chamber-card"
               onClick={() => goTo(c.id)}
             >
+              <span className="chamber-medallion" aria-hidden="true">{c.glyph}</span>
               <span className="chamber-status">{c.status}</span>
               <span className="chamber-title">{c.title}</span>
               <span className="chamber-blurb">{c.blurb}</span>
