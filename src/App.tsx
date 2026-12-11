@@ -3,7 +3,7 @@ import Home, { Journey, type View } from './screens/Home'
 import DailyOracle from './screens/DailyOracle'
 import FamilyBible from './screens/FamilyBible'
 import ComingSoon from './components/ComingSoon'
-import { COVER_ART, SEAL_ART } from './assets/art'
+import { COVER_ART, SEAL_ART, FLAME_ART } from './assets/art'
 
 const TABS: { id: View; label: string }[] = [
   { id: 'home', label: 'Home' },
@@ -39,7 +39,7 @@ export default function App() {
             src={SEAL_ART}
             alt="The SincerelySovereign seal — a golden S beneath a crown, flanked by a crescent and a wing"
           />
-          <h1 className="profile-name">SincerelySovereign 🔥</h1>
+          <h1 className="profile-name">SincerelySovereign <img className="name-flame" src={FLAME_ART} alt="" /></h1>
           <p className="profile-bio">
             Coming home to inheritance. No longer orphaned or earning. I am heir by birth,
             restored to Love. My work is remembrance — ceremonial sound, sovereign identity, and

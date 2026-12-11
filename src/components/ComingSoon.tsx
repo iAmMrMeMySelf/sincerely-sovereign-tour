@@ -1,3 +1,5 @@
+import { FLAME_ART } from '../assets/art'
+
 interface Props {
   title: string
   body: string
@@ -11,7 +13,7 @@ interface Props {
 export default function ComingSoon({ title, body }: Props) {
   return (
     <section className="coming-soon">
-      <p className="coming-soon-ember">🔥</p>
+      <img className="coming-soon-ember" src={FLAME_ART} alt="" />
       <h2>{title}</h2>
       <p>{body}</p>
       <p className="coming-soon-note">

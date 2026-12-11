@@ -307,3 +307,15 @@ main { flex: 1; }
 
 .bible-banner-wrap { margin: 0.75rem 0 1rem; border-radius: 0.75rem; overflow: hidden; border: 1px solid rgba(217, 164, 95, 0.5); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
 .bible-banner { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 38%; }
+
+.name-flame {
+  height: 1.08em; width: 1.08em; border-radius: 50%; object-fit: cover;
+  vertical-align: -0.16em; margin-left: 0.12em;
+  border: 1px solid rgba(217, 164, 95, 0.8);
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.45);
+}
+.coming-soon-ember {
+  width: 4.5rem; height: 4.5rem; border-radius: 50%; object-fit: cover;
+  border: 1px solid rgba(217, 164, 95, 0.7);
+  box-shadow: 0 0 24px rgba(245, 158, 11, 0.35);
+}
