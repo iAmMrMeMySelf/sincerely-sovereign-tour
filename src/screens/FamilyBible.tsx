@@ -16,6 +16,7 @@ import {
 } from '../lib/store'
 import { exportBibleHtml } from '../lib/exportBible'
 import { cardById } from '../data/deck'
+import { BIBLE_ART, CHAMBER_ART } from '../assets/art'
 
 type Chamber = 'reflections' | 'pillars' | 'vows' | 'boundaries' | 'dedication' | 'lineage'
 
@@ -151,6 +152,14 @@ export default function FamilyBible() {
             {c.label}
           </button>
         ))}
+      </div>
+
+      <div className="bible-banner-wrap">
+        <img
+          className="bible-banner"
+          src={chamber === 'pillars' ? CHAMBER_ART.bible : BIBLE_ART[chamber]}
+          alt=""
+        />
       </div>
 
       <div className="bible-content">

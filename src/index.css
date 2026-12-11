@@ -154,11 +154,14 @@ main { flex: 1; }
 .chamber-title { font-family: 'Cinzel', serif; font-size: 1.08rem; color: #fef3c7; letter-spacing: 0.04em; }
 .chamber-blurb { font-size: 0.9rem; color: #d6d3d1; line-height: 1.55; }
 .tour-stages { margin-top: 1rem; }
-.stage-card { display: flex; gap: 1.25rem; align-items: baseline; background: rgba(24, 24, 27, 0.85); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 0.875rem; padding: 1rem 1.25rem; margin-bottom: 0.75rem; }
+.stage-card { display: flex; gap: 1rem; align-items: center; background: rgba(24, 24, 27, 0.85); border: 1px solid rgba(217, 164, 95, 0.4); border-radius: 0.875rem; padding: 0.75rem 1rem 0.75rem 0.75rem; margin-bottom: 0.75rem; overflow: hidden; }
+.stage-art { width: 4.75rem; height: 6.25rem; object-fit: cover; object-position: center 30%; border-radius: 0.5rem; border: 1px solid rgba(217, 164, 95, 0.5); flex: none; }
 .stage-numeral { font-family: 'Cinzel', serif; font-size: 1.75rem; color: #d9a45f; margin: 0; min-width: 2rem; }
 .stage-card h3 { margin: 0 0 0.25rem; }
 .stage-card p { margin: 0; color: #d6d3d1; }
-.waypoint-card { background: rgba(24, 24, 27, 0.85); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 0.875rem; padding: 1.5rem; margin-bottom: 1rem; }
+.waypoint-card { background: rgba(24, 24, 27, 0.85); border: 1px solid rgba(217, 164, 95, 0.4); border-radius: 0.875rem; padding: 0; margin-bottom: 1rem; overflow: hidden; }
+.waypoint-art { aspect-ratio: 16 / 9; }
+.waypoint-body { padding: 1.25rem 1.5rem 1.5rem; }
 .waypoint-card h3 { margin-top: 0; }
 .waypoint-subtitle { font-style: italic; color: #fde68a; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.1rem; }
 .flame-whisper { color: #fde68a; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.1rem; font-style: italic; }
@@ -181,12 +184,17 @@ main { flex: 1; }
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 30px rgba(245, 158, 11, 0.15);
 }
 .oracle-face-back {
-  background: linear-gradient(160deg, #1c1917 0%, #0c0a09 100%);
-  border: 2px solid rgba(245, 158, 11, 0.55);
+  background: #0a0e1f;
+  border: 2px solid rgba(217, 164, 95, 0.7);
+  padding: 0; overflow: hidden; justify-content: flex-end;
 }
-.oracle-ember { font-size: 3.5rem; }
-.oracle-back-text { font-family: 'Cinzel', serif; color: #fde68a; letter-spacing: 0.12em; font-size: 0.85rem; margin: 0.75rem 0 0; }
-.oracle-back-sub { color: #a1a1aa; font-size: 0.85rem; margin: 0.25rem 0 0; }
+.oracle-back-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.oracle-back-sub {
+  position: relative; z-index: 1; color: #fde68a; font-size: 0.85rem; margin: 0;
+  padding: 1.6rem 0 0.9rem; width: 100%; text-align: center;
+  background: linear-gradient(180deg, rgba(5, 6, 10, 0), rgba(5, 6, 10, 0.82));
+  font-family: 'Cinzel', serif; letter-spacing: 0.14em; text-transform: uppercase;
+}
 .oracle-face-front {
   transform: rotateY(180deg);
   background: linear-gradient(180deg, #fdf7e9 0%, #f3e8c7 100%);
@@ -296,3 +304,6 @@ main { flex: 1; }
   .bible-screen { border-radius: 0; margin: 0; }
   .oracle-flip { width: 230px; height: 340px; }
 }
+
+.bible-banner-wrap { margin: 0.75rem 0 1rem; border-radius: 0.75rem; overflow: hidden; border: 1px solid rgba(217, 164, 95, 0.5); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
+.bible-banner { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 38%; }

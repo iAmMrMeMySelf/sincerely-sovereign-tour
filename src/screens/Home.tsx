@@ -1,7 +1,7 @@
 import { TOUR_STAGES, WAYPOINTS } from '../data/journey'
 import { ORACLE_CARDS, SPHERES } from '../data/deck'
 import { CREED_MOTTO, FAMILY_NAME, PILLARS } from '../data/bible'
-import { CHAMBER_ART, PILLAR_ART, SPHERE_ART } from '../assets/art'
+import { CHAMBER_ART, PILLAR_ART, SPHERE_ART, STAGE_ART, WAYPOINT_ART } from '../assets/art'
 
 export type View =
   | 'home'
@@ -164,6 +164,7 @@ export function Journey() {
         <h2>The Tour — Five Stages</h2>
         {TOUR_STAGES.map((s) => (
           <article className="stage-card" key={s.numeral}>
+            <img className="stage-art" src={STAGE_ART[s.numeral]} alt="" loading="lazy" />
             <p className="stage-numeral">{s.numeral}</p>
             <div>
               <h3>{s.title}</h3>
@@ -180,6 +181,10 @@ export function Journey() {
         </p>
         {WAYPOINTS.map((w) => (
           <article className="waypoint-card" key={w.id}>
+            <span className="plate-art-wrap">
+              <img className="plate-art waypoint-art" src={WAYPOINT_ART[String(w.id)]} alt="" loading="lazy" />
+            </span>
+            <div className="waypoint-body">
             <h3>
               {w.id}. {w.title}
             </h3>
@@ -194,6 +199,7 @@ export function Journey() {
               <b>Reflect:</b> {w.reflectionPrompt}
             </p>
             <p className="pillar-gift">Pillar gifted: {w.pillarGift}</p>
+            </div>
           </article>
         ))}
       </div>
