@@ -60,7 +60,7 @@ export default function App() {
             </div>
             <div className="stat">
               <span className="stat-number">12</span>
-              <span className="stat-label">Pillars</span>
+              <span className="stat-label">Codex Pillars</span>
             </div>
             <div className="stat">
               <span className="stat-number">∞</span>
@@ -122,6 +122,8 @@ export default function App() {
       </main>
 
       <footer className="app-footer">
+        Same sanctuary. Better doorway.
+        <br />
         SincerelySovereign Tour — What matters is marked. What binds is guarded.
       </footer>
     </div>

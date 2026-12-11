@@ -97,7 +97,7 @@ export default function Home({ goTo }: Props) {
       </div>
 
       <div className="pillars-home">
-        <h2>The Five Pillars</h2>
+        <h2>The Five Household Pillars</h2>
         <div className="entry-list">
           {PILLARS.map((p) => (
             <article className="entry-card dark-card" key={p.id}>
