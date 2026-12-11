@@ -1,59 +1,94 @@
 import { useState } from 'react'
-import Home from './screens/Home'
+import Home, { Journey, type View } from './screens/Home'
 import DailyOracle from './screens/DailyOracle'
 import FamilyBible from './screens/FamilyBible'
 import ComingSoon from './components/ComingSoon'
+import { COVER_ART, SEAL_ART } from './assets/art'
 
-type View =
-  | 'home'
-  | 'oracle'
-  | 'journal'
-  | 'bible'
-  | 'rituals'
-  | 'deck'
-  | 'profiles'
-  | 'sanctuary'
-
-const NAV: { id: View; label: string }[] = [
+const TABS: { id: View; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'oracle', label: 'Oracle' },
-  { id: 'journal', label: 'Journal' },
   { id: 'bible', label: 'Family Bible' },
-  { id: 'rituals', label: 'Rituals' },
-  { id: 'deck', label: 'Deck' },
-  { id: 'profiles', label: 'Profiles' },
-  { id: 'sanctuary', label: 'Sanctuary' },
+  { id: 'journey', label: 'Journey' },
 ]
 
 /**
  * Clean rebuild, December 2026. State-based navigation on purpose:
  * a static GitHub Pages site has no server to resolve deep links, so
- * there is no router — the app is one page with eight views.
+ * there is no router — the app is one page with chamber views.
+ *
+ * December 11, 2026 redesign (Micah's brief): Flow-profile architecture —
+ * cinematic cover, circular seal overlapping it, dominant identity, bio,
+ * primary actions, stats strip, tabbed chambers — in the black, gold,
+ * and ivory SincerelySovereign visual language. Same sanctuary,
+ * better doorway.
  */
 export default function App() {
   const [view, setView] = useState<View>('home')
+  const activeTab: View = TABS.some((t) => t.id === view) ? view : 'home'
 
   return (
     <div className="app-container">
-      <nav className="nav-bar" aria-label="Main navigation">
-        <span className="nav-brand">🔥 SincerelySovereign</span>
-        {NAV.map((item) => (
+      <header className="profile-head">
+        <div className="profile-cover">
+          <img src={COVER_ART} alt="The marble hall of the Sovereign Universe" />
+        </div>
+        <div className="profile-identity">
+          <img
+            className="profile-seal"
+            src={SEAL_ART}
+            alt="The SincerelySovereign seal — a golden S beneath a crown, flanked by a crescent and a wing"
+          />
+          <h1 className="profile-name">SincerelySovereign 🔥</h1>
+          <p className="profile-bio">
+            Coming home to inheritance. No longer orphaned or earning. I am heir by birth,
+            restored to Love. My work is remembrance — ceremonial sound, sovereign identity, and
+            the human journey of becoming. iAm Me. Sincerely Sovereign.
+          </p>
+          <div className="profile-actions">
+            <button className="pull-button" type="button" onClick={() => setView('oracle')}>
+              Pull Today’s Card
+            </button>
+            <button className="save-button" type="button" onClick={() => setView('bible')}>
+              Enter the Codex
+            </button>
+          </div>
+          <div className="stats-strip" aria-label="The archive at a glance">
+            <div className="stat">
+              <span className="stat-number">24</span>
+              <span className="stat-label">Oracle Cards</span>
+            </div>
+            <div className="stat">
+              <span className="stat-number">12</span>
+              <span className="stat-label">Pillars</span>
+            </div>
+            <div className="stat">
+              <span className="stat-number">∞</span>
+              <span className="stat-label">Living Archive</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <nav className="tab-bar" aria-label="Chambers">
+        {TABS.map((tab) => (
           <button
-            key={item.id}
+            key={tab.id}
             type="button"
-            className={`nav-link${view === item.id ? ' active' : ''}`}
-            aria-current={view === item.id ? 'page' : undefined}
-            onClick={() => setView(item.id)}
+            className={`tab-link${activeTab === tab.id ? ' active' : ''}`}
+            aria-current={activeTab === tab.id ? 'page' : undefined}
+            onClick={() => setView(tab.id)}
           >
-            {item.label}
+            {tab.label}
           </button>
         ))}
       </nav>
 
       <main>
-        {view === 'home' && <Home goTo={(v) => setView(v)} />}
+        {view === 'home' && <Home goTo={setView} />}
         {view === 'oracle' && <DailyOracle />}
         {view === 'bible' && <FamilyBible />}
+        {view === 'journey' && <Journey />}
         {view === 'journal' && (
           <ComingSoon
             title="Journal"

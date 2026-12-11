@@ -23,27 +23,50 @@ a { color: #fbbf24; }
 .app-container { min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1; }
 
-.screen { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+.screen { max-width: 760px; margin: 0 auto; padding: 1.25rem 1.25rem 4rem; }
 .lede { color: #d6d3d1; font-size: 1.05rem; }
 .app-footer { text-align: center; padding: 1.5rem; color: #78716c; font-size: 0.85rem; border-top: 1px solid rgba(217, 119, 6, 0.25); font-family: 'Cinzel', serif; letter-spacing: 0.06em; }
 
-/* --- Navigation --- */
-.nav-bar {
-  display: flex; align-items: center; gap: 0.35rem;
-  padding: 0.75rem 1rem;
-  background: rgba(12, 13, 18, 0.95);
+/* --- Profile header (Flow architecture, Sovereign language) --- */
+.profile-head { background: #0b0c10; }
+.profile-cover { width: 100%; height: clamp(180px, 34vw, 340px); overflow: hidden; }
+.profile-cover img { width: 100%; height: 100%; object-fit: cover; object-position: center 38%; display: block; }
+.profile-identity { max-width: 760px; margin: 0 auto; padding: 0 1.25rem; position: relative; }
+.profile-seal {
+  width: 118px; height: 118px; border-radius: 50%; object-fit: cover;
+  margin-top: -59px; border: 3px solid #d9a45f; background: #0b0c10;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65), 0 0 26px rgba(245, 158, 11, 0.3);
+  display: block; position: relative; z-index: 2;
+}
+.profile-name { text-align: left; font-size: 2rem; margin: 0.65rem 0 0.35rem; }
+.profile-bio { color: #d6d3d1; margin: 0; max-width: 620px; font-size: 1rem; }
+.profile-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin: 1.1rem 0 0; align-items: center; }
+.profile-actions .pull-button { font-size: 1rem; padding: 12px 22px; }
+.stats-strip {
+  display: flex; gap: 2.5rem; margin: 1.35rem 0 0; padding: 1rem 0;
+  border-top: 1px solid rgba(217, 119, 6, 0.25);
+}
+.stat { display: flex; flex-direction: column; }
+.stat-number { font-family: 'Cinzel', serif; font-size: 1.45rem; color: #fef3c7; line-height: 1.15; }
+.stat-label { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: #a8a29e; }
+
+/* --- Tab bar --- */
+.tab-bar {
+  display: flex; gap: 0.25rem; justify-content: center;
+  padding: 0.4rem 0.75rem;
+  background: rgba(12, 13, 18, 0.96);
+  border-top: 1px solid rgba(217, 119, 6, 0.25);
   border-bottom: 1px solid rgba(217, 119, 6, 0.25);
   position: sticky; top: 0; z-index: 50;
   overflow-x: auto; white-space: nowrap;
 }
-.nav-brand { font-family: 'Cinzel', serif; color: #fde68a; margin-right: 0.75rem; font-size: 0.9rem; letter-spacing: 0.06em; }
-.nav-link {
+.tab-link {
   background: none; border: 1px solid transparent; border-radius: 0.5rem;
-  color: #d6d3d1; cursor: pointer; padding: 0.4rem 0.75rem;
-  font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #d6d3d1; cursor: pointer; padding: 0.45rem 0.9rem;
+  font-family: 'Cinzel', serif; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;
 }
-.nav-link:hover { color: #fde68a; border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.08); }
-.nav-link.active { color: #fde68a; border-color: rgba(245, 158, 11, 0.55); background: rgba(245, 158, 11, 0.12); }
+.tab-link:hover { color: #fde68a; border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.08); }
+.tab-link.active { color: #fde68a; border-color: rgba(245, 158, 11, 0.55); background: rgba(245, 158, 11, 0.12); }
 
 /* --- Buttons --- */
 .pull-button {
@@ -77,13 +100,19 @@ main { flex: 1; }
 }
 .export-button:hover { background: #c89b55; }
 
-/* --- Home --- */
-.hero { text-align: center; padding: 1.5rem 0 2.5rem; }
-.hero-ember { font-size: 3rem; margin: 0; }
-.hero-eyebrow { font-family: 'Cinzel', serif; letter-spacing: 0.18em; text-transform: uppercase; color: #f59e0b; font-size: 0.85rem; margin: 0.5rem 0; }
-.hero-motto { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.35rem; color: #fde68a; }
-.hero-sub { color: #d6d3d1; max-width: 560px; margin: 0 auto; }
-.hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.75rem; }
+/* --- Home: chamber library --- */
+.home-motto { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.3rem; color: #fde68a; text-align: center; margin: 0.25rem 0 0.5rem; }
+.chamber-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 0.75rem; }
+.chamber-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; text-align: left;
+  background: rgba(24, 24, 27, 0.85); border: 1px solid rgba(245, 158, 11, 0.25);
+  border-radius: 0.875rem; padding: 1rem 1.1rem; cursor: pointer; color: #f4eee5;
+  font-family: inherit; transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+.chamber-card:hover { border-color: rgba(245, 158, 11, 0.6); background: rgba(245, 158, 11, 0.07); transform: translateY(-2px); }
+.chamber-status { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: #f59e0b; }
+.chamber-title { font-family: 'Cinzel', serif; font-size: 1.08rem; color: #fde68a; letter-spacing: 0.03em; }
+.chamber-blurb { font-size: 0.9rem; color: #d6d3d1; line-height: 1.5; }
 .tour-stages { margin-top: 1rem; }
 .stage-card { display: flex; gap: 1.25rem; align-items: baseline; background: rgba(24, 24, 27, 0.85); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 0.875rem; padding: 1rem 1.25rem; margin-bottom: 0.75rem; }
 .stage-numeral { font-family: 'Cinzel', serif; font-size: 1.75rem; color: #d9a45f; margin: 0; min-width: 2rem; }
@@ -195,6 +224,10 @@ main { flex: 1; }
 
 @media (max-width: 640px) {
   h1 { font-size: 1.8rem; }
+  .profile-name { font-size: 1.65rem; }
+  .profile-seal { width: 96px; height: 96px; margin-top: -48px; }
+  .stats-strip { gap: 1.75rem; }
+  .chamber-grid { grid-template-columns: 1fr 1fr; }
   .bible-screen { border-radius: 0; margin: 0; }
   .oracle-flip { width: 230px; height: 340px; }
 }

@@ -2,32 +2,139 @@ import { TOUR_STAGES, WAYPOINTS } from '../data/journey'
 import { ORACLE_CARDS, SPHERES } from '../data/deck'
 import { CREED_MOTTO, FAMILY_NAME, PILLARS } from '../data/bible'
 
+export type View =
+  | 'home'
+  | 'oracle'
+  | 'journal'
+  | 'bible'
+  | 'rituals'
+  | 'deck'
+  | 'profiles'
+  | 'sanctuary'
+  | 'journey'
+
 interface Props {
-  goTo: (view: 'oracle' | 'bible') => void
+  goTo: (view: View) => void
 }
 
+const CHAMBERS: { id: View; title: string; blurb: string; status: string }[] = [
+  {
+    id: 'oracle',
+    title: 'Daily Oracle',
+    blurb: 'Draw from the twenty-four cards of the Oracle Deck of Alignment. No card repeats until the deck is spent.',
+    status: 'Open',
+  },
+  {
+    id: 'bible',
+    title: 'Family Bible',
+    blurb: 'Six chambers for the household record — pillars, lineage, covenants, and the living archive. Export it as one keepsake page.',
+    status: 'Open',
+  },
+  {
+    id: 'journey',
+    title: 'The Journey',
+    blurb: 'Five stages from the threshold to the sanctuary, and the four waypoints of the Desert Journey.',
+    status: 'Open',
+  },
+  {
+    id: 'journal',
+    title: 'Journal',
+    blurb: 'Every oracle draw and reflection, gathered in order.',
+    status: 'Being built',
+  },
+  {
+    id: 'rituals',
+    title: 'Rituals',
+    blurb: 'The evening Examen, the Covenant Anniversary Rite, and the household ceremonies.',
+    status: 'Being built',
+  },
+  {
+    id: 'deck',
+    title: 'Deck',
+    blurb: 'Walk all twenty-four cards sphere by sphere.',
+    status: 'Being built',
+  },
+  {
+    id: 'profiles',
+    title: 'Profiles',
+    blurb: 'Each member of the household — their pillar, their seal, their place in the lineage.',
+    status: 'Being built',
+  },
+  {
+    id: 'sanctuary',
+    title: 'Sanctuary',
+    blurb: 'The quiet room: the Hearth Keeper’s dashboard and the peace of the household at a glance.',
+    status: 'Being built',
+  },
+]
+
+/**
+ * Home is the library: the chambers of one identity, then the pillars
+ * and the deck beneath. The profile header above it (cover, seal, bio,
+ * actions, stats) lives in App.tsx.
+ */
 export default function Home({ goTo }: Props) {
   return (
     <section className="screen home-screen">
-      <div className="hero">
-        <p className="hero-ember">🔥</p>
-        <p className="hero-eyebrow">SincerelySovereign Tour</p>
-        <h1>A Living Archive of Breath, Stone, Fire, Water, and Frequency</h1>
-        <p className="hero-motto">{CREED_MOTTO}</p>
-        <p className="hero-sub">
-          A guided, cinematic journey that helps your family build its Family Bible — through
-          mythic storytelling, reflection, and daily alignment with the Flame Guide.
-        </p>
-        <div className="hero-actions">
-          <button className="pull-button" type="button" onClick={() => goTo('oracle')}>
-            Pull Today’s Card
-          </button>
-          <button className="save-button" type="button" onClick={() => goTo('bible')}>
-            Open the Family Bible
-          </button>
+      <p className="home-motto">{CREED_MOTTO}</p>
+
+      <div className="chamber-library">
+        <h2>The Chambers</h2>
+        <div className="chamber-grid">
+          {CHAMBERS.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              className="chamber-card"
+              onClick={() => goTo(c.id)}
+            >
+              <span className="chamber-status">{c.status}</span>
+              <span className="chamber-title">{c.title}</span>
+              <span className="chamber-blurb">{c.blurb}</span>
+            </button>
+          ))}
         </div>
       </div>
 
+      <div className="pillars-home">
+        <h2>The Five Pillars</h2>
+        <div className="entry-list">
+          {PILLARS.map((p) => (
+            <article className="entry-card dark-card" key={p.id}>
+              <h3>{p.name}</h3>
+              <p className="entry-meta">{p.subtitle}</p>
+              <p className="entry-text">{p.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div className="deck-home">
+        <h2>The Oracle Deck of Alignment</h2>
+        <p className="lede">
+          {ORACLE_CARDS.length} cards in four spheres. Draw one each day from the Daily Oracle —
+          no card repeats until the deck is spent.
+        </p>
+        <div className="spheres">
+          {SPHERES.map((s) => (
+            <div className="sphere-card" key={s.id}>
+              <h3>{s.label}</h3>
+              <p>
+                {ORACLE_CARDS.filter((c) => c.sphere === s.id).length} cards — {s.blurb}
+              </p>
+            </div>
+          ))}
+        </div>
+        <p className="lede bible-name">{FAMILY_NAME}</p>
+      </div>
+    </section>
+  )
+}
+
+/** The Journey tab: the five stages and the Desert Journey waypoints. */
+export function Journey() {
+  return (
+    <section className="screen journey-screen">
       <div className="tour-stages">
         <h2>The Tour — Five Stages</h2>
         {TOUR_STAGES.map((s) => (
@@ -64,38 +171,6 @@ export default function Home({ goTo }: Props) {
             <p className="pillar-gift">Pillar gifted: {w.pillarGift}</p>
           </article>
         ))}
-      </div>
-
-      <div className="pillars-home">
-        <h2>The Five Pillars</h2>
-        <div className="entry-list">
-          {PILLARS.map((p) => (
-            <article className="entry-card dark-card" key={p.id}>
-              <h3>{p.name}</h3>
-              <p className="entry-meta">{p.subtitle}</p>
-              <p className="entry-text">{p.description}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-
-      <div className="deck-home">
-        <h2>The Oracle Deck of Alignment</h2>
-        <p className="lede">
-          {ORACLE_CARDS.length} cards in four spheres. Draw one each day from the Daily Oracle —
-          no card repeats until the deck is spent.
-        </p>
-        <div className="spheres">
-          {SPHERES.map((s) => (
-            <div className="sphere-card" key={s.id}>
-              <h3>{s.label}</h3>
-              <p>
-                {ORACLE_CARDS.filter((c) => c.sphere === s.id).length} cards — {s.blurb}
-              </p>
-            </div>
-          ))}
-        </div>
-        <p className="lede bible-name">{FAMILY_NAME}</p>
       </div>
     </section>
   )
