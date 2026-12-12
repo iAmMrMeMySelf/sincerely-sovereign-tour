@@ -180,7 +180,7 @@ main { flex: 1; }
 .deck-status { color: #a1a1aa; font-size: 0.9rem; margin: 0; }
 .cycle-note { color: #fde68a; font-style: italic; margin: 0.5rem 0 0; }
 .card-area { min-height: 380px; display: flex; align-items: center; justify-content: center; padding: 1.5rem 0; }
-.oracle-flip { perspective: 1200px; width: 260px; height: 380px; cursor: pointer; }
+.oracle-flip { perspective: 1200px; width: 260px; height: 452px; cursor: pointer; }
 .oracle-flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
 .oracle-flip.flipped .oracle-flip-inner { transform: rotateY(180deg); }
 .oracle-face {
@@ -211,6 +211,7 @@ main { flex: 1; }
   transform: rotateY(180deg);
   background: linear-gradient(180deg, #fdf7e9 0%, #f3e8c7 100%);
   border: 2px solid #d9a45f; color: #3e2a18;
+  justify-content: flex-start; padding: 1.1rem 1.25rem 24px; overflow: hidden;
 }
 .oracle-vignette {
   width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
@@ -319,7 +320,7 @@ main { flex: 1; }
   .stats-strip { gap: 1.75rem; }
   .chamber-grid { grid-template-columns: 1fr 1fr; }
   .bible-screen { border-radius: 0; margin: 0; }
-  .oracle-flip { width: 230px; height: 340px; }
+  .oracle-flip { width: 230px; height: 424px; }
 }
 
 .bible-banner-wrap { margin: 0.75rem 0 1rem; border-radius: 0.75rem; overflow: hidden; border: 1px solid rgba(217, 164, 95, 0.5); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
