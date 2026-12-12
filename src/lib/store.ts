@@ -98,6 +98,11 @@ export function currentDrawnCardId(): string | null {
   return last && cardById(last) ? last : null
 }
 
+/** Card ids already drawn in the current cycle, in draw order. */
+export function drawnCardIds(): string[] {
+  return [...loadDeckState().drawn]
+}
+
 // --- Vows, boundaries, dedication, lineage (editable, seeded from defaults) ---
 
 export function loadVows(): Vow[] {

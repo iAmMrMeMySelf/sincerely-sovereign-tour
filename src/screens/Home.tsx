@@ -1,7 +1,10 @@
+import { useState } from 'react'
 import { TOUR_STAGES, WAYPOINTS } from '../data/journey'
-import { ORACLE_CARDS, SPHERES } from '../data/deck'
+import { ORACLE_CARDS } from '../data/deck'
 import { CREED_MOTTO, FAMILY_NAME, PILLARS } from '../data/bible'
-import { CHAMBER_ART, PILLAR_ART, SPHERE_ART, STAGE_ART, WAYPOINT_ART } from '../assets/art'
+import { CHAMBER_ART, PILLAR_ART, STAGE_ART, WAYPOINT_ART } from '../assets/art'
+import SphereFilter from '../components/SphereFilter'
+import PreviewModal, { type PreviewId } from '../components/PreviewModal'
 
 export type View =
   | 'home'
@@ -45,35 +48,35 @@ const CHAMBERS: { id: View; title: string; blurb: string; status: string; glyph:
     glyph: '✎',
     title: 'Journal',
     blurb: 'Every oracle draw and reflection, gathered in order.',
-    status: 'Being built',
+    status: 'Preview',
   },
   {
     id: 'rituals',
     glyph: '☾',
     title: 'Rituals',
     blurb: 'The evening Examen, the Covenant Anniversary Rite, and the household ceremonies.',
-    status: 'Being built',
+    status: 'Preview',
   },
   {
     id: 'deck',
     glyph: '❖',
     title: 'Deck',
     blurb: 'Walk all twenty-four cards sphere by sphere.',
-    status: 'Being built',
+    status: 'Preview',
   },
   {
     id: 'profiles',
     glyph: '⚜',
     title: 'Profiles',
     blurb: 'Each member of the household — their pillar, their seal, their place in the lineage.',
-    status: 'Being built',
+    status: 'Preview',
   },
   {
     id: 'sanctuary',
     glyph: '⌂',
     title: 'Sanctuary',
     blurb: 'The quiet room: the Hearth Keeper’s dashboard and the peace of the household at a glance.',
-    status: 'Being built',
+    status: 'Preview',
   },
 ]
 
@@ -82,7 +85,10 @@ const CHAMBERS: { id: View; title: string; blurb: string; status: string; glyph:
  * and the deck beneath. The profile header above it (cover, seal, bio,
  * actions, stats) lives in App.tsx.
  */
+const PREVIEW_IDS: PreviewId[] = ['journal', 'rituals', 'deck', 'profiles', 'sanctuary']
+
 export default function Home({ goTo }: Props) {
+  const [preview, setPreview] = useState<PreviewId | null>(null)
   return (
     <section className="screen home-screen">
       <p className="home-motto">{CREED_MOTTO}</p>
@@ -94,13 +100,16 @@ export default function Home({ goTo }: Props) {
             <button
               key={c.id}
               type="button"
-              className="chamber-card"
-              onClick={() => goTo(c.id)}
+              className="chamber-card art-plate reveal"
+              onClick={() =>
+                PREVIEW_IDS.includes(c.id as PreviewId)
+                  ? setPreview(c.id as PreviewId)
+                  : goTo(c.id)
+              }
             >
-              <span className="chamber-art-wrap">
-                <img className="chamber-art" src={CHAMBER_ART[c.id]} alt="" loading="lazy" />
-              </span>
-              <span className="chamber-body">
+              <img className="plate-bg" src={CHAMBER_ART[c.id]} alt="" loading="lazy" />
+              <span className="plate-scrim" aria-hidden="true" />
+              <span className="chamber-body plate-content">
                 <span className="chamber-medallion" aria-hidden="true">{c.glyph}</span>
                 <span className="chamber-status">{c.status}</span>
                 <span className="chamber-title">{c.title}</span>
@@ -115,11 +124,10 @@ export default function Home({ goTo }: Props) {
         <h2>The Five Household Pillars</h2>
         <div className="entry-list">
           {PILLARS.map((p) => (
-            <article className="entry-card dark-card" key={p.id}>
-              <span className="plate-art-wrap">
-                <img className="plate-art pillar-art" src={PILLAR_ART[p.id]} alt="" loading="lazy" />
-              </span>
-              <div className="plate-body">
+            <article className="entry-card dark-card art-plate pillar-plate reveal" key={p.id}>
+              <img className="plate-bg" src={PILLAR_ART[p.id]} alt="" loading="lazy" />
+              <span className="plate-scrim" aria-hidden="true" />
+              <div className="plate-body plate-content">
                 <h3>{p.name}</h3>
                 <p className="entry-meta">{p.subtitle}</p>
                 <p className="entry-text">{p.description}</p>
@@ -135,23 +143,10 @@ export default function Home({ goTo }: Props) {
           {ORACLE_CARDS.length} cards in four spheres. Draw one each day from the Daily Oracle —
           no card repeats until the deck is spent.
         </p>
-        <div className="spheres">
-          {SPHERES.map((s) => (
-            <div className="sphere-card" key={s.id}>
-              <span className="plate-art-wrap">
-                <img className="plate-art sphere-art" src={SPHERE_ART[s.id]} alt="" loading="lazy" />
-              </span>
-              <div className="plate-body">
-                <h3>{s.label}</h3>
-                <p>
-                  {ORACLE_CARDS.filter((c) => c.sphere === s.id).length} cards — {s.blurb}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
+        <SphereFilter />
         <p className="lede bible-name">{FAMILY_NAME}</p>
       </div>
+      {preview && <PreviewModal id={preview} onClose={() => setPreview(null)} />}
     </section>
   )
 }

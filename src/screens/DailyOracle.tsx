@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { OracleCard } from '../types'
 import { cardById, ORACLE_CARDS } from '../data/deck'
-import { SPHERES } from '../data/deck'
+import SphereFilter from '../components/SphereFilter'
 import {
   currentDrawnCardId,
   deckRemainingCount,
@@ -69,10 +69,25 @@ export default function DailyOracle() {
         fate; they mirror the posture of your soul.
       </p>
 
-      <p className="deck-status">
-        {remaining} of {ORACLE_CARDS.length} cards remain in this cycle — no card repeats until
-        the deck is spent.
-      </p>
+      <div className="deck-progress">
+        <div
+          className="deck-progress-track"
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={ORACLE_CARDS.length}
+          aria-valuenow={ORACLE_CARDS.length - remaining}
+          aria-label="Cards drawn this cycle"
+        >
+          <div
+            className="deck-progress-bar"
+            style={{ width: `${((ORACLE_CARDS.length - remaining) / ORACLE_CARDS.length) * 100}%` }}
+          />
+        </div>
+        <p className="deck-status">
+          Card {ORACLE_CARDS.length - remaining} of {ORACLE_CARDS.length} Drawn · {remaining}{' '}
+          Remaining in Cycle — no card repeats until the deck is spent.
+        </p>
+      </div>
       {cycleNote && <p className="cycle-note">{cycleNote}</p>}
 
       <div className="card-area">
@@ -120,16 +135,7 @@ export default function DailyOracle() {
         </>
       )}
 
-      <div className="spheres">
-        {SPHERES.map((s) => (
-          <div className="sphere-card" key={s.id}>
-            <h3>{s.label}</h3>
-            <p>
-              {ORACLE_CARDS.filter((c) => c.sphere === s.id).length} cards — {s.blurb}
-            </p>
-          </div>
-        ))}
-      </div>
+      <SphereFilter withArt={false} />
     </section>
   )
 }

@@ -3,6 +3,7 @@ import Home, { Journey, type View } from './screens/Home'
 import DailyOracle from './screens/DailyOracle'
 import FamilyBible from './screens/FamilyBible'
 import ComingSoon from './components/ComingSoon'
+import { useReveal } from './lib/useReveal'
 import { COVER_ART, SEAL_ART, FLAME_ART } from './assets/art'
 
 const TABS: { id: View; label: string }[] = [
@@ -26,6 +27,7 @@ const TABS: { id: View; label: string }[] = [
 export default function App() {
   const [view, setView] = useState<View>('home')
   const activeTab: View = TABS.some((t) => t.id === view) ? view : 'home'
+  useReveal(view)
 
   return (
     <div className="app-container">

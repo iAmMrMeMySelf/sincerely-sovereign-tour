@@ -29,7 +29,12 @@ main { flex: 1; }
 
 /* --- Profile header (Flow architecture, Sovereign language) --- */
 .profile-head { background: #0b0c10; }
-.profile-cover { width: 100%; height: clamp(180px, 34vw, 340px); overflow: hidden; }
+.profile-cover { width: 100%; height: clamp(180px, 34vw, 340px); overflow: hidden; position: relative; }
+.profile-cover::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 96px;
+  background: linear-gradient(to bottom, rgba(10, 10, 10, 0), #0A0A0A);
+  pointer-events: none;
+}
 .profile-cover img { width: 100%; height: 100%; object-fit: cover; object-position: center 38%; display: block; }
 .profile-identity { max-width: 760px; margin: 0 auto; padding: 0 1.25rem; position: relative; }
 .profile-seal {
@@ -54,10 +59,11 @@ main { flex: 1; }
 .tab-bar {
   display: flex; gap: 0.25rem; justify-content: center;
   padding: 0.4rem 0.75rem;
-  background: rgba(12, 13, 18, 0.96);
-  border-top: 1px solid rgba(217, 119, 6, 0.25);
-  border-bottom: 1px solid rgba(217, 119, 6, 0.25);
-  position: sticky; top: 0; z-index: 50;
+  background: rgba(10, 10, 10, 0.88);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(200, 168, 110, 0.18);
+  border-bottom: 1px solid rgba(200, 168, 110, 0.18);
+  position: sticky; top: 0; z-index: 40;
   overflow-x: auto; white-space: nowrap;
 }
 .tab-link {
@@ -66,7 +72,7 @@ main { flex: 1; }
   font-family: 'Cinzel', serif; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;
 }
 .tab-link:hover { color: #fde68a; border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.08); }
-.tab-link.active { color: #fde68a; border-color: rgba(245, 158, 11, 0.55); background: rgba(245, 158, 11, 0.12); }
+.tab-link.active { color: #F5EFE6; border-color: #C8A86E; background: rgba(200, 168, 110, 0.14); }
 
 /* --- Buttons --- */
 .pull-button {
@@ -174,8 +180,8 @@ main { flex: 1; }
 .deck-status { color: #a1a1aa; font-size: 0.9rem; margin: 0; }
 .cycle-note { color: #fde68a; font-style: italic; margin: 0.5rem 0 0; }
 .card-area { min-height: 380px; display: flex; align-items: center; justify-content: center; padding: 1.5rem 0; }
-.oracle-flip { perspective: 1000px; width: 260px; height: 380px; cursor: pointer; }
-.oracle-flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.8s; transform-style: preserve-3d; }
+.oracle-flip { perspective: 1200px; width: 260px; height: 380px; cursor: pointer; }
+.oracle-flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
 .oracle-flip.flipped .oracle-flip-inner { transform: rotateY(180deg); }
 .oracle-face {
   position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
@@ -310,7 +316,7 @@ main { flex: 1; }
 
 .name-flame {
   height: 1.08em; width: 1.08em; border-radius: 50%; object-fit: cover;
-  vertical-align: -0.16em; margin-left: 0.12em;
+  vertical-align: -0.16em; margin-left: 14px;
   border: 1px solid rgba(217, 164, 95, 0.8);
   box-shadow: 0 0 14px rgba(245, 158, 11, 0.45);
 }
@@ -319,3 +325,142 @@ main { flex: 1; }
   border: 1px solid rgba(217, 164, 95, 0.7);
   box-shadow: 0 0 24px rgba(245, 158, 11, 0.35);
 }
+
+/* --- Dec 12, 2026 polish pass (Micah approved full 3-phase) --- */
+
+/* Phase 1a: louder art plates — painting breathes up top,
+   bottom-weighted scrim carries the text. Pictures stay still;
+   the existing slow-zoom breathing is the only motion. */
+.art-plate {
+  position: relative; overflow: hidden; isolation: isolate;
+  border: 1px solid rgba(200, 168, 110, 0.25);
+}
+.plate-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 30%; z-index: 0;
+  animation: chamber-breathe 26s ease-in-out infinite alternate;
+  transition: transform 0.5s ease;
+}
+.plate-scrim {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(to top, rgba(10, 10, 10, 0.95) 32%, rgba(10, 10, 10, 0.45) 62%, rgba(10, 10, 10, 0.12) 100%);
+}
+.plate-content { position: relative; z-index: 2; }
+.chamber-card.art-plate { min-height: 340px; justify-content: flex-end; }
+.chamber-card.art-plate .chamber-body { padding-top: 9rem; }
+.chamber-card.art-plate .chamber-body .chamber-medallion { margin-top: 0; }
+.chamber-card.art-plate:hover .plate-bg,
+.chamber-card.art-plate:active .plate-bg { transform: scale(1.03); }
+.pillar-plate { min-height: 320px; display: flex; flex-direction: column; justify-content: flex-end; text-align: left; }
+.pillar-plate .plate-body { padding-top: 8.5rem; }
+.pillar-plate:hover .plate-bg { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) {
+  .plate-bg { animation: none; transition: none; }
+}
+
+/* Phase 2b: deck progress */
+.deck-progress { width: 100%; max-width: 420px; margin: 0.75rem auto 0; }
+.deck-progress-track {
+  height: 2px; background: rgba(200, 168, 110, 0.22); border-radius: 2px; overflow: hidden;
+}
+.deck-progress-bar {
+  height: 100%; background: #C8A86E; border-radius: 2px;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.deck-progress .deck-status { margin-top: 0.55rem; }
+
+/* Phase 2c: sphere filter + drawer */
+.sphere-filter { width: 100%; }
+.oracle-screen .sphere-filter { margin-top: 2rem; }
+.sphere-button {
+  cursor: pointer; color: #f4eee5; font-family: inherit; width: 100%;
+  transition: border-color 0.5s ease, transform 0.5s ease;
+}
+.sphere-button:hover, .sphere-button:active { transform: scale(1.03); border-color: rgba(200, 168, 110, 0.7); }
+.sphere-button.open { border-color: #C8A86E; }
+.sphere-body { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+.sphere-title { font-family: 'Cinzel', serif; font-size: 1rem; color: #fde68a; }
+.sphere-count { color: #C8A86E; }
+.sphere-blurb { font-size: 0.9rem; color: #d6d3d1; }
+.sphere-toggle {
+  font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.18em;
+  text-transform: uppercase; color: #C8A86E; margin-top: 0.35rem;
+}
+.sphere-drawer {
+  margin-top: 1rem; text-align: left;
+  background: rgba(10, 10, 10, 0.88); border: 1px solid rgba(200, 168, 110, 0.35);
+  border-radius: 0.75rem; padding: 1.1rem 1.35rem;
+}
+.sphere-drawer-title { margin: 0 0 0.6rem; font-size: 1rem; }
+.sphere-card-list { list-style: none; margin: 0; padding: 0; }
+.sphere-card-list li {
+  display: flex; align-items: baseline; gap: 0.6rem;
+  padding: 0.45rem 0; border-bottom: 1px solid rgba(200, 168, 110, 0.14);
+}
+.sphere-card-list li:last-child { border-bottom: none; }
+.sphere-card-name { font-family: 'Cinzel', serif; color: #f4eee5; }
+.sphere-card-archetype { color: #a8a29e; font-size: 0.88rem; font-style: italic; }
+.drawn-mark { color: #C8A86E; margin-left: auto; }
+.sphere-drawer-note { color: #a8a29e; font-size: 0.85rem; margin: 0.7rem 0 0; }
+
+/* Phase 3a: scroll fade-and-rise */
+.reveal {
+  opacity: 0; transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.revealed { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* Phase 3b: PREVIEW modal */
+.preview-overlay {
+  position: fixed; inset: 0; z-index: 80;
+  background: rgba(5, 5, 8, 0.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center; padding: 1rem;
+}
+.preview-modal {
+  position: relative; width: 100%; max-width: 560px; max-height: 86vh; overflow-y: auto;
+  background: #0A0A0A; border: 1px solid #C8A86E; border-radius: 0.9rem;
+  padding: 1.75rem 1.75rem 1.5rem; color: #f4eee5;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 34px rgba(200, 168, 110, 0.16);
+}
+.preview-close {
+  position: absolute; top: 0.6rem; right: 0.9rem;
+  background: none; border: none; color: #C8A86E; font-size: 1.7rem; line-height: 1; cursor: pointer;
+}
+.preview-badge {
+  font-family: 'Cinzel', serif; font-size: 0.66rem; letter-spacing: 0.24em;
+  text-transform: uppercase; color: #C8A86E; margin: 0;
+}
+.preview-title { margin: 0.35rem 0 0.9rem; color: #fef3c7; }
+.preview-lede { color: #fde68a; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.12rem; }
+.preview-list { margin: 0.5rem 0 1rem; padding-left: 1.4rem; color: #e7e5e4; }
+.preview-list li { padding: 0.3rem 0; }
+.preview-list-name { font-family: 'Cinzel', serif; color: #f4eee5; }
+.preview-list-meta { color: #a8a29e; font-size: 0.9rem; }
+.preview-quote {
+  margin: 0.9rem 0; padding: 0.75rem 1rem;
+  border-left: 3px solid #C8A86E; background: rgba(200, 168, 110, 0.08);
+  font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.08rem;
+}
+.preview-quote cite { display: block; margin-top: 0.4rem; font-size: 0.85rem; color: #a8a29e; font-style: normal; }
+.preview-note { color: #a8a29e; font-size: 0.88rem; font-style: italic; margin: 1.2rem 0 0; }
+.preview-deck-sphere h4 { font-family: 'Cinzel', serif; color: #fde68a; margin: 1.1rem 0 0.55rem; }
+.preview-deck-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 0.6rem; }
+.preview-deck-card { margin: 0; }
+.preview-deck-card img {
+  width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block;
+  border-radius: 0.45rem; border: 1px solid rgba(200, 168, 110, 0.35);
+}
+.preview-deck-card figcaption { font-size: 0.74rem; color: #d6d3d1; margin-top: 0.3rem; line-height: 1.35; }
+.preview-deck-card .drawn-mark { margin-left: 0; }
+.preview-seal-card {
+  text-align: center; padding: 1.4rem 1rem; margin: 0.5rem 0 1rem;
+  border: 1px solid rgba(200, 168, 110, 0.4); border-radius: 0.75rem;
+  background: radial-gradient(120% 90% at 50% 0%, rgba(200, 168, 110, 0.14), rgba(200, 168, 110, 0) 60%);
+}
+.preview-seal { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 2px solid #C8A86E; }
+.preview-seal-name { font-family: 'Cinzel', serif; font-size: 1.2rem; color: #fef3c7; margin: 0.7rem 0 0.2rem; }
+.preview-seal-meta { color: #a8a29e; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 0; }
+.preview-seal-line { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; color: #fde68a; margin: 0.6rem 0 0; }
