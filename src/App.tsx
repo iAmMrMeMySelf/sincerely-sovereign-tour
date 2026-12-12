@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Home, { Journey, type View } from './screens/Home'
 import DailyOracle from './screens/DailyOracle'
 import FamilyBible from './screens/FamilyBible'
+import BedtimeSanctuary from './screens/BedtimeSanctuary'
 import ComingSoon from './components/ComingSoon'
 import { useReveal } from './lib/useReveal'
 import { COVER_ART, SEAL_ART, FLAME_ART } from './assets/art'
@@ -97,12 +98,7 @@ export default function App() {
             body="The Journal will gather your daily reflections in one place — every oracle draw, every note, in order."
           />
         )}
-        {view === 'rituals' && (
-          <ComingSoon
-            title="Rituals"
-            body="The Ritual Library will hold the evening Examen, the Covenant Anniversary Rite, and the household ceremonies."
-          />
-        )}
+        {view === 'rituals' && <BedtimeSanctuary />}
         {view === 'deck' && (
           <ComingSoon
             title="Deck"

@@ -516,3 +516,38 @@ main { flex: 1; }
   font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
   color: rgba(200, 168, 110, 0.75); line-height: 1.7;
 }
+
+/* --- Bedtime Sanctuary --- */
+.sanctuary-screen { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.sanctuary-screen .lede { max-width: 560px; }
+.sanctuary-hero { position: relative; width: min(340px, 88vw); aspect-ratio: 2 / 3; border-radius: 14px; overflow: hidden; border: 2px solid #c8a86e; margin: 1.5rem 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; box-shadow: 0 10px 30px rgba(0,0,0,0.6), 0 0 30px rgba(245,158,11,0.15); }
+.sanctuary-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.watch-now { width: 100%; max-width: 560px; background: rgba(24,24,27,0.85); border: 1px solid rgba(245,158,11,0.3); border-radius: 0.875rem; padding: 1.5rem; }
+.watch-eyebrow { font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: #c8a86e; margin: 0; }
+.watch-name { font-family: 'Cinzel', serif; font-size: 2.2rem; color: #fdf7e9; margin: 0.5rem 0 0.25rem; }
+.watch-meta { color: #a1a1aa; font-size: 0.9rem; margin: 0 0 0.75rem; }
+.watch-form { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.15rem; color: #fde68a; margin: 0 0 0.5rem; }
+.watch-duty { color: #d4d4d8; line-height: 1.6; margin: 0; }
+.watch-next { color: #8c6b3f; font-size: 0.9rem; margin: 1rem 0 0; }
+.guard-ring { width: min(340px, 88vw); height: auto; margin-top: 2rem; }
+.ring-on { filter: drop-shadow(0 0 6px rgba(253,230,138,0.9)); }
+.ring-center-name { fill: #fdf7e9; font-family: 'Cinzel', serif; font-size: 15px; }
+.ring-center-sub { fill: #c8a86e; font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; }
+.ring-caption { color: #a1a1aa; font-size: 0.9rem; max-width: 480px; }
+.sanctuary-panel { margin-top: 2rem; }
+.sanctuary-h { font-family: 'Cinzel', serif; color: #fdf7e9; margin: 2.5rem 0 1rem; }
+.psalm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; width: 100%; }
+.psalm-card { background: rgba(24,24,27,0.85); border: 1px solid rgba(200,168,110,0.35); border-radius: 0.875rem; padding: 1.25rem; text-align: left; }
+.psalm-card h3 { font-family: 'Cinzel', serif; color: #fde68a; font-size: 1rem; margin: 0 0 0.5rem; }
+.psalm-card p { color: #d4d4d8; line-height: 1.6; margin: 0; font-size: 0.95rem; }
+.choir-block { width: 100%; max-width: 640px; text-align: left; margin-top: 1.75rem; }
+.choir-block h3 { font-family: 'Cinzel', serif; color: #fdf7e9; margin: 0 0 0.25rem; }
+.choir-duty { color: #a1a1aa; font-size: 0.92rem; line-height: 1.55; margin: 0 0 0.75rem; }
+.roster { list-style: none; margin: 0; padding: 0; border: 1px solid rgba(200,168,110,0.25); border-radius: 0.75rem; overflow: hidden; }
+.roster li { display: flex; gap: 0.75rem; align-items: baseline; padding: 0.55rem 0.9rem; background: rgba(18,18,20,0.7); border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.95rem; }
+.roster li:last-child { border-bottom: none; }
+.roster-on { background: rgba(200,168,110,0.18) !important; }
+.roster-n { color: #8c6b3f; width: 1.6rem; text-align: right; font-size: 0.85rem; }
+.roster-name { color: #fdf7e9; font-family: 'Cinzel', serif; flex: 1; }
+.roster-time { color: #a1a1aa; font-size: 0.85rem; white-space: nowrap; }
+.roster-psalm { color: #8c6b3f; font-size: 0.85rem; white-space: nowrap; }

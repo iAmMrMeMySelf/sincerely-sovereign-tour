@@ -54,8 +54,8 @@ const CHAMBERS: { id: View; title: string; blurb: string; status: string; glyph:
     id: 'rituals',
     glyph: '☾',
     title: 'Rituals',
-    blurb: 'The evening Examen, the Covenant Anniversary Rite, and the household ceremonies.',
-    status: 'Preview',
+    blurb: 'The Bedtime Sanctuary — the 72 Angelic Guard on watch around the clock.',
+    status: 'Open',
   },
   {
     id: 'deck',
@@ -85,7 +85,7 @@ const CHAMBERS: { id: View; title: string; blurb: string; status: string; glyph:
  * and the deck beneath. The profile header above it (cover, seal, bio,
  * actions, stats) lives in App.tsx.
  */
-const PREVIEW_IDS: PreviewId[] = ['journal', 'rituals', 'deck', 'profiles', 'sanctuary']
+const PREVIEW_IDS: PreviewId[] = ['journal', 'deck', 'profiles', 'sanctuary']
 
 export default function Home({ goTo }: Props) {
   const [preview, setPreview] = useState<PreviewId | null>(null)
