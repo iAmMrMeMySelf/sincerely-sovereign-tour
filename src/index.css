@@ -185,10 +185,16 @@ main { flex: 1; }
 .oracle-flip.flipped .oracle-flip-inner { transform: rotateY(180deg); }
 .oracle-face {
   position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
   border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: 1.25rem; text-align: center;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 30px rgba(245, 158, 11, 0.15);
+  transition: visibility 0s linear 0.38s;
 }
+/* iOS Safari can bleed positioned children through backface-visibility;
+   hide the turned-away face outright once the flip passes halfway. */
+.oracle-flip.flipped .oracle-face-back { visibility: hidden; pointer-events: none; }
+.oracle-flip:not(.flipped) .oracle-face-front { visibility: hidden; pointer-events: none; }
 .oracle-face-back {
   background: #0a0e1f;
   border: 2px solid rgba(217, 164, 95, 0.7);
@@ -205,6 +211,11 @@ main { flex: 1; }
   transform: rotateY(180deg);
   background: linear-gradient(180deg, #fdf7e9 0%, #f3e8c7 100%);
   border: 2px solid #d9a45f; color: #3e2a18;
+}
+.oracle-vignette {
+  width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+  border: 1px solid rgba(200, 168, 110, 0.55); border-radius: 8px;
+  margin-bottom: 0.85rem;
 }
 .oracle-sphere { font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: #8c6b3f; margin: 0; }
 .oracle-name { font-size: 1.45rem; color: #3e2a18; margin: 0.75rem 0 0.5rem; text-shadow: none; }

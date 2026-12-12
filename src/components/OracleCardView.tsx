@@ -1,5 +1,5 @@
 import type { OracleCard } from '../types'
-import { CARD_BACK_ART } from '../assets/art'
+import { CARD_BACK_ART, SPHERE_ART } from '../assets/art'
 
 interface Props {
   card: OracleCard
@@ -33,6 +33,7 @@ export default function OracleCardView({ card, flipped, onFlip }: Props) {
           <p className="oracle-back-sub">Tap to reveal</p>
         </div>
         <div className="oracle-face oracle-face-front">
+          <img className="oracle-vignette" src={SPHERE_ART[card.sphere]} alt="" />
           <p className="oracle-sphere">{SPHERE_LABEL[card.sphere]} · {card.archetype}</p>
           <h3 className="oracle-name">{card.name}</h3>
           <div className="oracle-rule" />

@@ -89,7 +89,7 @@ function DeckPreview() {
       {SPHERES.map((s) => (
         <div key={s.id} className="preview-deck-sphere">
           <h4>
-            {s.label} ({ORACLE_CARDS.filter((c) => c.sphere === s.id).length})
+            {`${s.label} (${ORACLE_CARDS.filter((c) => c.sphere === s.id).length})`}
           </h4>
           <div className="preview-deck-grid">
             {ORACLE_CARDS.filter((c) => c.sphere === s.id).map((c) => (

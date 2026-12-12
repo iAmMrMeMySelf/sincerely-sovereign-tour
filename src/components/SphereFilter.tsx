@@ -36,7 +36,7 @@ export default function SphereFilter({ withArt = true }: { withArt?: boolean }) 
               )}
               <span className="plate-body sphere-body">
                 <span className="sphere-title">
-                  {s.label} <span className="sphere-count">({count})</span>
+                  {`${s.label} (${count})`}
                 </span>
                 <span className="sphere-blurb">
                   {count} cards — {s.blurb}
