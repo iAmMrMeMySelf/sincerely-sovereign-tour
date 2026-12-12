@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { TOUR_STAGES, WAYPOINTS } from '../data/journey'
 import { ORACLE_CARDS } from '../data/deck'
 import { CREED_MOTTO, FAMILY_NAME, PILLARS } from '../data/bible'
-import { CHAMBER_ART, PILLAR_ART, STAGE_ART, WAYPOINT_ART } from '../assets/art'
+import { CHAMBER_ART, PILLAR_ART, SEAL_ART, STAGE_ART, WAYPOINT_ART } from '../assets/art'
 import SphereFilter from '../components/SphereFilter'
 import PreviewModal, { type PreviewId } from '../components/PreviewModal'
 
@@ -144,7 +144,10 @@ export default function Home({ goTo }: Props) {
           no card repeats until the deck is spent.
         </p>
         <SphereFilter />
-        <p className="lede bible-name">{FAMILY_NAME}</p>
+        <div className="colophon-head">
+          <img className="colophon-seal" src={SEAL_ART} alt="" aria-hidden="true" />
+          <p className="bible-name">{FAMILY_NAME}</p>
+        </div>
       </div>
       {preview && <PreviewModal id={preview} onClose={() => setPreview(null)} />}
     </section>

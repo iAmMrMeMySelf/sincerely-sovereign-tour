@@ -124,9 +124,10 @@ export default function App() {
       </main>
 
       <footer className="app-footer">
-        Same sanctuary. Better doorway.
-        <br />
-        SincerelySovereign Tour — What matters is marked. What binds is guarded.
+        <p className="footer-motto">Same sanctuary. Better doorway.</p>
+        <p className="footer-attribution">
+          SincerelySovereign Tour — What matters is marked. What binds is guarded.
+        </p>
       </footer>
     </div>
   )
