@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { ORACLE_CARDS, SPHERES, cardById } from '../data/deck'
 import { SEAL_ART, SPHERE_ART } from '../assets/art'
+import { CARD_ART } from '../assets/cardArt'
 import { drawnCardIds, loadReflections } from '../lib/store'
 
 export type PreviewId = 'journal' | 'rituals' | 'deck' | 'profiles' | 'sanctuary'
@@ -94,7 +95,7 @@ function DeckPreview() {
           <div className="preview-deck-grid">
             {ORACLE_CARDS.filter((c) => c.sphere === s.id).map((c) => (
               <figure key={c.id} className={`preview-deck-card${drawn.has(c.id) ? ' drawn' : ''}`}>
-                <img src={SPHERE_ART[c.sphere]} alt="" loading="lazy" />
+                <img src={CARD_ART[c.id] ?? SPHERE_ART[c.sphere]} alt="" loading="lazy" />
                 <figcaption>
                   {c.name}
                   {drawn.has(c.id) && <span className="drawn-mark"> ✦</span>}
