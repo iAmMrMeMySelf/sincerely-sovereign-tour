@@ -3,6 +3,7 @@ import { TOUR_STAGES, WAYPOINTS } from '../data/journey'
 import { ORACLE_CARDS } from '../data/deck'
 import { CREED_MOTTO, FAMILY_NAME, PILLARS } from '../data/bible'
 import { CHAMBER_ART, PILLAR_ART, SEAL_ART, STAGE_ART, WAYPOINT_ART } from '../assets/art'
+import { CARD_ART } from '../assets/cardArt'
 import SphereFilter from '../components/SphereFilter'
 import PreviewModal, { type PreviewId } from '../components/PreviewModal'
 
@@ -12,6 +13,7 @@ export type View =
   | 'journal'
   | 'bible'
   | 'rituals'
+  | 'tabernacle'
   | 'deck'
   | 'profiles'
   | 'sanctuary'
@@ -55,6 +57,13 @@ const CHAMBERS: { id: View; title: string; blurb: string; status: string; glyph:
     glyph: '☾',
     title: 'Rituals',
     blurb: 'The Bedtime Sanctuary — the 72 Angelic Guard on watch around the clock.',
+    status: 'Open',
+  },
+  {
+    id: 'tabernacle',
+    glyph: '♫',
+    title: 'Tabernacle of David',
+    blurb: 'The sound chamber — seven chambers walked from the Outer Court to the Holy of Holies. No veil; music, not sacrifice.',
     status: 'Open',
   },
   {
@@ -107,7 +116,13 @@ export default function Home({ goTo }: Props) {
                   : goTo(c.id)
               }
             >
-              <img className="plate-bg" src={CHAMBER_ART[c.id]} alt="" loading="lazy" />
+              {/* Tabernacle plate: The Shared Song stands in until its own painting is made. */}
+              <img
+                className="plate-bg"
+                src={c.id === 'tabernacle' ? CARD_ART['card-18'] : CHAMBER_ART[c.id]}
+                alt=""
+                loading="lazy"
+              />
               <span className="plate-scrim" aria-hidden="true" />
               <span className="chamber-body plate-content">
                 <span className="chamber-medallion" aria-hidden="true">{c.glyph}</span>

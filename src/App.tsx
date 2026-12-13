@@ -3,6 +3,7 @@ import Home, { Journey, type View } from './screens/Home'
 import DailyOracle from './screens/DailyOracle'
 import FamilyBible from './screens/FamilyBible'
 import BedtimeSanctuary from './screens/BedtimeSanctuary'
+import TabernacleOfDavid from './screens/TabernacleOfDavid'
 import ComingSoon from './components/ComingSoon'
 import { useReveal } from './lib/useReveal'
 import { COVER_ART, SEAL_ART, FLAME_ART } from './assets/art'
@@ -99,6 +100,7 @@ export default function App() {
           />
         )}
         {view === 'rituals' && <BedtimeSanctuary />}
+        {view === 'tabernacle' && <TabernacleOfDavid />}
         {view === 'deck' && (
           <ComingSoon
             title="Deck"

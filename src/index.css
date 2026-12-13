@@ -551,3 +551,27 @@ main { flex: 1; }
 .roster-name { color: #fdf7e9; font-family: 'Cinzel', serif; flex: 1; }
 .roster-time { color: #a1a1aa; font-size: 0.85rem; white-space: nowrap; }
 .roster-psalm { color: #8c6b3f; font-size: 0.85rem; white-space: nowrap; }
+
+/* --- Tabernacle of David (sound chamber) --- */
+.walk-path { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; padding: 0; margin: 1.25rem 0 1.5rem; max-width: 640px; }
+.walk-step { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; background: rgba(24,24,27,0.85); border: 1px solid rgba(200,168,110,0.3); border-radius: 0.75rem; padding: 0.55rem 0.7rem; cursor: pointer; color: #a1a1aa; font: inherit; }
+.walk-step:hover { border-color: rgba(253,230,138,0.7); }
+.walk-numeral { font-family: 'Cinzel', serif; font-size: 0.95rem; color: #c8a86e; }
+.walk-name { font-size: 0.72rem; letter-spacing: 0.04em; }
+.walk-on { background: rgba(200,168,110,0.2); border-color: #fde68a; color: #fdf7e9; box-shadow: 0 0 18px rgba(245,158,11,0.25); }
+.walk-on .walk-numeral { color: #fde68a; }
+.walk-done { color: #d6d3d1; }
+.walk-done .walk-numeral { color: #fde68a; }
+.chamber-walk { width: 100%; max-width: 640px; display: flex; flex-direction: column; align-items: center; }
+.chamber-walk-art { position: relative; width: min(340px, 88vw); aspect-ratio: 2 / 3; border-radius: 14px; overflow: hidden; border: 2px solid #c8a86e; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; box-shadow: 0 10px 30px rgba(0,0,0,0.6), 0 0 30px rgba(245,158,11,0.15); }
+.chamber-walk-art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; animation: chamber-breathe 26s ease-in-out infinite alternate; }
+.chamber-walk-body { width: 100%; text-align: left; background: rgba(24,24,27,0.85); border: 1px solid rgba(245,158,11,0.25); border-radius: 0.875rem; padding: 1.5rem; margin-top: 1.25rem; }
+.walk-label { font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: #c8a86e; margin: 1.1rem 0 0.4rem; }
+.walk-list { margin: 0; padding-left: 1.1rem; color: #d4d4d8; line-height: 1.65; }
+.walk-art-note { color: #8c6b3f; font-size: 0.85rem; margin: 0.9rem 0 0; }
+.walk-nav { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; margin-top: 1.5rem; }
+.walk-nav .save-button:disabled { opacity: 0.35; cursor: default; }
+.mix-line { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.08rem; color: #fde68a; }
+@media (prefers-reduced-motion: reduce) {
+  .chamber-walk-art > img { animation: none; }
+}
