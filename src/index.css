@@ -324,8 +324,8 @@ main { flex: 1; }
 
 @media (max-width: 640px) {
   h1 { font-size: 1.8rem; }
-  .profile-name { font-size: 1.65rem; }
-  .profile-seal { width: 96px; height: 96px; margin-top: -48px; }
+  .profile-name { font-size: 1.65rem; margin-top: 0.9rem; }
+  .profile-seal { width: 92px; height: 92px; margin-top: -40px; }
   .stats-strip { gap: 1.75rem; }
   .chamber-grid { grid-template-columns: 1fr 1fr; }
   .bible-screen { border-radius: 0; margin: 0; }
@@ -335,12 +335,6 @@ main { flex: 1; }
 .bible-banner-wrap { margin: 0.75rem 0 1rem; border-radius: 0.75rem; overflow: hidden; border: 1px solid rgba(217, 164, 95, 0.5); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
 .bible-banner { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 38%; }
 
-.name-flame {
-  height: 1.08em; width: 1.08em; border-radius: 50%; object-fit: cover;
-  vertical-align: -0.16em; margin-left: 14px;
-  border: 1px solid rgba(217, 164, 95, 0.8);
-  box-shadow: 0 0 14px rgba(245, 158, 11, 0.45);
-}
 .coming-soon-ember {
   width: 4.5rem; height: 4.5rem; border-radius: 50%; object-fit: cover;
   border: 1px solid rgba(217, 164, 95, 0.7);
@@ -595,3 +589,53 @@ main { flex: 1; }
 .track-dur { color: #a1a1aa; font-size: 0.85rem; white-space: nowrap; }
 .track-out { color: #8c6b3f; font-size: 0.85rem; text-decoration: none; white-space: nowrap; }
 .track-out:hover { color: #fde68a; }
+
+/* --- Dec 13, 2026 Gemini review pass --- */
+/* Onboarding path under the two threshold buttons. */
+.onboarding-note {
+  color: #a8a29e; font-size: 0.92rem; line-height: 1.55;
+  margin: 0.8rem 0 0; max-width: 560px;
+}
+.onboarding-note b { color: #fde68a; font-weight: 600; }
+/* Open vs Preview legend above the chamber grid. */
+.chambers-legend {
+  color: #a8a29e; font-size: 0.92rem; line-height: 1.55;
+  margin: -0.4rem 0 1.1rem; max-width: 620px;
+}
+.chambers-legend b { color: #fde68a; font-weight: 600; }
+/* Tight gold-bordered dark shell so the Suno widget sits inside
+   the obsidian-and-gold room instead of breaking it. */
+.suno-shell {
+  padding: 6px; border-radius: 1.05rem;
+  background: linear-gradient(170deg, #14151c 0%, #0c0d12 100%);
+  border: 1px solid rgba(217, 164, 95, 0.65);
+  box-shadow: inset 0 0 0 1px rgba(217, 164, 95, 0.22), 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 26px rgba(245, 158, 11, 0.14);
+}
+.suno-shell .suno-frame {
+  display: block; border: 1px solid rgba(200, 168, 110, 0.3);
+  border-radius: 0.75rem; box-shadow: none;
+}
+/* Sphere sample spread inside the drawer. */
+.sphere-samples {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;
+  margin: 0.4rem 0 1rem;
+}
+.sphere-sample { margin: 0; }
+.sphere-sample img {
+  width: 100%; aspect-ratio: 2 / 3; object-fit: cover; object-position: center 20%;
+  display: block; border-radius: 0.6rem;
+  border: 1px solid rgba(200, 168, 110, 0.45);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+}
+.sphere-sample figcaption { display: flex; flex-direction: column; gap: 0.15rem; margin-top: 0.55rem; }
+.sphere-sample-name { font-family: 'Cinzel', serif; color: #fef3c7; font-size: 0.95rem; }
+.sphere-sample-archetype {
+  font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: #c8a86e;
+}
+.sphere-sample-meaning {
+  font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+  color: #d6d3d1; font-size: 1rem; line-height: 1.45;
+}
+@media (max-width: 480px) {
+  .sphere-samples { grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+}

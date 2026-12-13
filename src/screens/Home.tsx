@@ -49,7 +49,7 @@ const CHAMBERS: { id: View; title: string; blurb: string; status: string; glyph:
     glyph: '✎',
     title: 'Journal',
     blurb: 'Every oracle draw and reflection, gathered in order.',
-    status: 'Preview',
+    status: 'Preview · Read-only',
   },
   {
     id: 'rituals',
@@ -70,21 +70,21 @@ const CHAMBERS: { id: View; title: string; blurb: string; status: string; glyph:
     glyph: '❖',
     title: 'Deck',
     blurb: 'Walk all twenty-four cards sphere by sphere.',
-    status: 'Preview',
+    status: 'Preview · Read-only',
   },
   {
     id: 'profiles',
     glyph: '⚜',
     title: 'Profiles',
     blurb: 'Each member of the household — their pillar, their seal, their place in the lineage.',
-    status: 'Preview',
+    status: 'Preview · Read-only',
   },
   {
     id: 'sanctuary',
     glyph: '⌂',
     title: 'Sanctuary',
     blurb: 'The quiet room: the Hearth Keeper’s dashboard and the peace of the household at a glance.',
-    status: 'Preview',
+    status: 'Preview · Read-only',
   },
 ]
 
@@ -112,17 +112,23 @@ export default function Home({ goTo }: Props) {
             on Suno ↗
           </a>
         </p>
-        <iframe
-          className="suno-frame"
-          src="https://suno.com/embed/379df4fc-bf24-41c0-8d75-b6cd823bdaee"
-          title="The Whole Truth — SincerelySovereign on Suno"
-          allow="encrypted-media; fullscreen"
-          loading="lazy"
-        />
+        <div className="suno-shell">
+          <iframe
+            className="suno-frame"
+            src="https://suno.com/embed/379df4fc-bf24-41c0-8d75-b6cd823bdaee"
+            title="The Whole Truth — SincerelySovereign on Suno"
+            allow="encrypted-media; fullscreen"
+            loading="lazy"
+          />
+        </div>
       </div>
 
       <div className="chamber-library">
         <h2>The Chambers</h2>
+        <p className="chambers-legend">
+          <b>Open</b> chambers are ready to enter. <b>Preview · Read-only</b> chambers are
+          still being built — tap one to look inside; nothing there needs an account.
+        </p>
         <div className="chamber-grid">
           {CHAMBERS.map((c) => (
             <button

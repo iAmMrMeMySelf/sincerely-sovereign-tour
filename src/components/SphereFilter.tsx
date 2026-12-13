@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { Sphere } from '../types'
 import { ORACLE_CARDS, SPHERES } from '../data/deck'
 import { SPHERE_ART } from '../assets/art'
+import { CARD_ART } from '../assets/cardArt'
 import { drawnCardIds } from '../lib/store'
 
 /**
@@ -53,6 +54,27 @@ export default function SphereFilter({ withArt = true }: { withArt?: boolean }) 
           <h3 className="sphere-drawer-title">
             {openSphere.label} — {ORACLE_CARDS.filter((c) => c.sphere === openSphere.id).length} cards
           </h3>
+          {/* Sample spread: the sphere's first two cards with art and
+              proverb, so a visitor hears the deck's voice before
+              committing to a draw. */}
+          <div className="sphere-samples">
+            {ORACLE_CARDS.filter((c) => c.sphere === openSphere.id)
+              .slice(0, 2)
+              .map((c) => (
+                <figure className="sphere-sample" key={c.id}>
+                  <img
+                    src={CARD_ART[c.id] ?? SPHERE_ART[c.sphere]}
+                    alt={`${c.name} — ${c.archetype}`}
+                    loading="lazy"
+                  />
+                  <figcaption>
+                    <span className="sphere-sample-name">{c.name}</span>
+                    <span className="sphere-sample-archetype">{c.archetype}</span>
+                    <span className="sphere-sample-meaning">“{c.shortMeaning}”</span>
+                  </figcaption>
+                </figure>
+              ))}
+          </div>
           <ul className="sphere-card-list">
             {ORACLE_CARDS.filter((c) => c.sphere === openSphere.id).map((c) => (
               <li key={c.id} className={drawn.has(c.id) ? 'drawn' : undefined}>
