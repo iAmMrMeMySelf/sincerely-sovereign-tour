@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { TABERNACLE_CHAMBERS, MIX_PHILOSOPHY, COURSE_HOUSES, DAVIDIC_MARKS } from '../data/tabernacle'
+import { TABERNACLE_CHAMBERS, MIX_PHILOSOPHY, COURSE_HOUSES, DAVIDIC_MARKS, NOW_SOUNDING } from '../data/tabernacle'
 import { CARD_ART } from '../assets/cardArt'
 import { CHAMBER_ART } from '../assets/art'
 
@@ -31,6 +31,7 @@ export default function TabernacleOfDavid() {
 
   const [step, setStep] = useState(0)
   const chamber = TABERNACLE_CHAMBERS[step]
+  const [track, setTrack] = useState(NOW_SOUNDING.tracks[0])
 
   return (
     <section className="screen sanctuary-screen tabernacle-screen">
@@ -69,6 +70,51 @@ export default function TabernacleOfDavid() {
         <p className="watch-next">
           Next course: {nextCourse} at {fmtHour((now.getHours() + 1) % 24)}
         </p>
+      </div>
+
+      <div className="now-sounding">
+        <h2 className="sanctuary-h">Now Sounding in the Tabernacle</h2>
+        <p className="now-sounding-meta">
+          {NOW_SOUNDING.album} · {NOW_SOUNDING.artist} · {NOW_SOUNDING.released} ·{' '}
+          <a href={NOW_SOUNDING.albumUrl} target="_blank" rel="noreferrer">
+            full album on Suno
+          </a>
+        </p>
+        {/* One lazy Suno embed at a time; availability is Suno-dependent,
+            so each track also links out to its Suno page. */}
+        <iframe
+          key={track.id}
+          className="suno-frame"
+          src={`https://suno.com/embed/${track.id}`}
+          title={`${track.title} — ${NOW_SOUNDING.artist} on Suno`}
+          allow="autoplay; encrypted-media; fullscreen"
+          loading="lazy"
+        />
+        <ol className="track-list" aria-label={`${NOW_SOUNDING.album} track list`}>
+          {NOW_SOUNDING.tracks.map((t) => (
+            <li key={t.id} className={t.id === track.id ? 'track-on' : undefined}>
+              <button
+                type="button"
+                className="track-play"
+                aria-current={t.id === track.id ? 'true' : undefined}
+                onClick={() => setTrack(t)}
+              >
+                <span className="track-n">{t.n}</span>
+                {t.title}
+              </button>
+              <span className="track-dur">{t.duration}</span>
+              <a
+                className="track-out"
+                href={`https://suno.com/song/${t.id}`}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${t.title} on Suno`}
+              >
+                Suno ↗
+              </a>
+            </li>
+          ))}
+        </ol>
       </div>
 
       <h2 className="sanctuary-h">Walk the Seven Chambers</h2>

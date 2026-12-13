@@ -195,3 +195,35 @@ export const DAVIDIC_MARKS: { word: string; line: string }[] = [
   { word: 'Unscripted', line: 'Not liturgy — spontaneous melody, prophetic declaration, the heart speaking in real time.' },
   { word: 'Unending', line: 'Day and night. Night and day. A continuous offering of sound.' },
 ]
+
+/**
+ * Now Sounding in the Tabernacle — Micah's album "Contested Heir
+ * Divine Nature" (SincerelySovereign, released December 13, 2026),
+ * embedded via Suno's per-track player (suno.com/embed/<id>).
+ * Embed availability is Suno-dependent; every track also links out
+ * to its Suno page as fallback.
+ */
+export interface AlbumTrack { n: number; title: string; id: string; duration: string }
+
+export const NOW_SOUNDING = {
+  album: 'Contested Heir Divine Nature',
+  artist: 'SincerelySovereign',
+  released: 'December 13, 2026',
+  albumUrl: 'https://suno.com/s/IAPuJYedCcBUs4ru',
+  tracks: [
+    { n: 1, title: 'A Contested Heir', id: 'aba58c2d-130d-4f51-8020-e49e37cbb41b', duration: '3:52' },
+    { n: 2, title: 'One Birthright', id: 'aff30b68-19d1-46c4-a668-77ddd6c948c2', duration: '2:47' },
+    { n: 3, title: 'Zekhút shel ha-ben', id: 'b07dd237-29ad-4bd1-aa0a-0106d52c7c18', duration: '2:37' },
+    { n: 4, title: 'Contested Heir', id: '5b914ced-70d1-4485-a6f0-d94e6bcfa16d', duration: '2:26' },
+    { n: 5, title: 'Zekhút shel ha‑ben', id: '5add4661-f3fb-48c8-8292-0fe8360aef7b', duration: '2:26' },
+    { n: 6, title: 'Flamewalker', id: 'd1dd0cfd-1b1b-477e-b6a9-d1e56daa4b91', duration: '3:09' },
+    { n: 7, title: 'I Stand', id: '0218861f-a0b6-4e75-bf3d-6f2df1f3e29a', duration: '3:49' },
+    { n: 8, title: 'Crown of Thought', id: '3df7cdb7-0f19-4de5-84d9-173432cb7957', duration: '3:34' },
+    { n: 9, title: 'Kingdom of Meaning', id: '8b4eb417-1c53-4116-aee7-d5ca9f713b97', duration: '4:18' },
+    { n: 10, title: 'No Mask on My Face', id: 'a78c8fce-66a4-4164-a97a-0db9ecfd8afd', duration: '2:43' },
+    { n: 11, title: 'Honesty Is the Fire I Carry', id: 'b52e84d7-f0d7-451f-a6d2-444e608016b1', duration: '5:04' },
+    { n: 12, title: 'A Calling, Not a Calendar', id: '5a3d9140-bb5a-46ec-9923-8a43e7cc32ea', duration: '3:43' },
+    { n: 13, title: "I'm Your Dad Every Day", id: '74651efa-b6cf-478e-9938-13e792cd989d', duration: '3:39' },
+    { n: 14, title: 'Borrowed Weekends', id: '6cd0ccfa-b3d4-4f28-8495-044f6fb3e62e', duration: '3:44' },
+  ] as AlbumTrack[],
+}
