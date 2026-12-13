@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { TABERNACLE_CHAMBERS, MIX_PHILOSOPHY, COURSE_HOUSES, DAVIDIC_MARKS } from '../data/tabernacle'
 import { CARD_ART } from '../assets/cardArt'
+import { CHAMBER_ART } from '../assets/art'
 
 /**
  * The Tabernacle of David — the sound chamber beside the Bedtime
@@ -9,8 +10,8 @@ import { CARD_ART } from '../assets/cardArt'
  * the elder pattern of the Sanctuary's 72-station guard.
  * No veil. Music, not sacrifice.
  *
- * Hero art is The Shared Song standing in until Micah paints the
- * Tabernacle itself in Gemini.
+ * Hero art is Micah's own Tabernacle painting, generated in
+ * Gemini from Reign's prompt, December 12, 2026.
  */
 function fmtHour(h: number): string {
   const ap = h >= 12 ? 'PM' : 'AM'
@@ -41,7 +42,7 @@ export default function TabernacleOfDavid() {
       </p>
 
       <div className="sanctuary-hero">
-        <img src={CARD_ART['card-18']} alt="The Shared Song" />
+        <img src={CHAMBER_ART['tabernacle']} alt="The Tabernacle of David — the Ark unveiled, musicians in a circle, bells overhead" />
         <div className="oracle-trim" />
         <div className="oracle-scrim" />
         <div className="oracle-cartouche">
@@ -49,9 +50,6 @@ export default function TabernacleOfDavid() {
           <h3 className="oracle-name">The Tabernacle of David</h3>
         </div>
       </div>
-      <p className="ring-caption">
-        The Shared Song stands in this doorway until the Tabernacle’s own painting is made.
-      </p>
 
       <div className="watch-now">
         <p className="watch-eyebrow">

@@ -3,7 +3,6 @@ import { TOUR_STAGES, WAYPOINTS } from '../data/journey'
 import { ORACLE_CARDS } from '../data/deck'
 import { CREED_MOTTO, FAMILY_NAME, PILLARS } from '../data/bible'
 import { CHAMBER_ART, PILLAR_ART, SEAL_ART, STAGE_ART, WAYPOINT_ART } from '../assets/art'
-import { CARD_ART } from '../assets/cardArt'
 import SphereFilter from '../components/SphereFilter'
 import PreviewModal, { type PreviewId } from '../components/PreviewModal'
 
@@ -116,10 +115,9 @@ export default function Home({ goTo }: Props) {
                   : goTo(c.id)
               }
             >
-              {/* Tabernacle plate: The Shared Song stands in until its own painting is made. */}
               <img
                 className="plate-bg"
-                src={c.id === 'tabernacle' ? CARD_ART['card-18'] : CHAMBER_ART[c.id]}
+                src={CHAMBER_ART[c.id]}
                 alt=""
                 loading="lazy"
               />
