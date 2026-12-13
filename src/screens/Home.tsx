@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { TOUR_STAGES, WAYPOINTS } from '../data/journey'
 import { ORACLE_CARDS } from '../data/deck'
 import { CREED_MOTTO, FAMILY_NAME, PILLARS } from '../data/bible'
-import { CHAMBER_ART, PILLAR_ART, SEAL_ART, STAGE_ART, WAYPOINT_ART } from '../assets/art'
+import { CHAMBER_ART, PILLAR_ART, SEAL_ART, STAGE_ART, WAYPOINT_ART, WHOLE_TRUTH_COVER_ART } from '../assets/art'
 import SphereFilter from '../components/SphereFilter'
 import PreviewModal, { type PreviewId } from '../components/PreviewModal'
 
@@ -112,6 +112,12 @@ export default function Home({ goTo }: Props) {
             on Suno ↗
           </a>
         </p>
+        <img
+          className="song-cover"
+          src={WHOLE_TRUTH_COVER_ART}
+          alt="The Whole Truth cover — a momma bear standing over broken chains, her cub sheltered behind her"
+          loading="lazy"
+        />
         <div className="suno-shell">
           <iframe
             className="suno-frame"
@@ -161,6 +167,10 @@ export default function Home({ goTo }: Props) {
 
       <div className="pillars-home">
         <h2>The Five Household Pillars</h2>
+        <p className="pillars-bridge">
+          The Twelve Codex Pillars are the architecture; these five are their daily domestic
+          practice — how the Codex is lived at the hearth, one ordinary day at a time.
+        </p>
         <div className="entry-list">
           {PILLARS.map((p) => (
             <article className="entry-card dark-card art-plate pillar-plate reveal" key={p.id}>

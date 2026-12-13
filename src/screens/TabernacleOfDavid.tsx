@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { TABERNACLE_CHAMBERS, MIX_PHILOSOPHY, COURSE_HOUSES, DAVIDIC_MARKS, NOW_SOUNDING } from '../data/tabernacle'
 import { CARD_ART } from '../assets/cardArt'
-import { CHAMBER_ART } from '../assets/art'
+import { CHAMBER_ART, CONTESTED_HEIR_COVER_ART } from '../assets/art'
 
 /**
  * The Tabernacle of David — the sound chamber beside the Bedtime
@@ -80,6 +80,12 @@ export default function TabernacleOfDavid() {
             full album on Suno
           </a>
         </p>
+        <img
+          className="song-cover"
+          src={CONTESTED_HEIR_COVER_ART}
+          alt="Contested Heir cover — Micah in ceremonial robes, hand over heart, beside the scroll, shofar, and altar fire"
+          loading="lazy"
+        />
         {/* One lazy Suno embed at a time; availability is Suno-dependent,
             so each track also links out to its Suno page. */}
         <iframe
