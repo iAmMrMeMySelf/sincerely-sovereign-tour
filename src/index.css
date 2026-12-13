@@ -578,6 +578,9 @@ main { flex: 1; }
 
 /* --- Now Sounding (Suno album embed) --- */
 .now-sounding { width: 100%; max-width: 640px; margin-top: 2rem; text-align: left; }
+/* Home threshold player, centered under the hero. */
+.door-sounding { margin: 1.5rem auto 2.5rem; }
+.door-sounding .sanctuary-h { margin-top: 0; }
 .now-sounding .sanctuary-h { text-align: center; }
 .now-sounding-meta { text-align: center; color: #a1a1aa; font-size: 0.92rem; margin: 0 0 1rem; }
 .now-sounding-meta a { color: #fde68a; }

@@ -101,6 +101,26 @@ export default function Home({ goTo }: Props) {
     <section className="screen home-screen">
       <p className="home-motto">{CREED_MOTTO}</p>
 
+      {/* The threshold song: tap-to-play, never autoplay. One lazy
+          Suno embed, same pattern as the Tabernacle album, with a
+          link out to Suno as fallback. */}
+      <div className="now-sounding door-sounding">
+        <h2 className="sanctuary-h">Now Sounding at the Door</h2>
+        <p className="now-sounding-meta">
+          The Whole Truth · SincerelySovereign · 3:33 · tap to play ·{' '}
+          <a href="https://suno.com/s/Tw67k3MWEMMKRhz2" target="_blank" rel="noreferrer">
+            on Suno ↗
+          </a>
+        </p>
+        <iframe
+          className="suno-frame"
+          src="https://suno.com/embed/379df4fc-bf24-41c0-8d75-b6cd823bdaee"
+          title="The Whole Truth — SincerelySovereign on Suno"
+          allow="encrypted-media; fullscreen"
+          loading="lazy"
+        />
+      </div>
+
       <div className="chamber-library">
         <h2>The Chambers</h2>
         <div className="chamber-grid">
