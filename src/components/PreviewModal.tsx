@@ -7,11 +7,11 @@ import { drawnCardIds, loadReflections } from '../lib/store'
 export type PreviewId = 'journal' | 'rituals' | 'deck' | 'profiles' | 'sanctuary'
 
 const TITLES: Record<PreviewId, string> = {
-  journal: 'Journal — Preview',
-  rituals: 'Rituals — Preview',
-  deck: 'Deck — Preview',
-  profiles: 'Profiles — Preview',
-  sanctuary: 'Sanctuary — Preview',
+  journal: 'Journal — Taking Form',
+  rituals: 'Rituals — Taking Form',
+  deck: 'Deck — Taking Form',
+  profiles: 'Profiles — Taking Form',
+  sanctuary: 'Sanctuary — Taking Form',
 }
 
 function JournalPreview() {
@@ -188,14 +188,14 @@ export default function PreviewModal({
         aria-label={TITLES[id]}
         onClick={(e) => e.stopPropagation()}
       >
-        <button className="preview-close" type="button" onClick={onClose} aria-label="Close preview">
+        <button className="preview-close" type="button" onClick={onClose} aria-label="Close glimpse">
           ×
         </button>
-        <p className="preview-badge">Preview</p>
+        <p className="preview-badge">Taking Form</p>
         <h3 className="preview-title">{TITLES[id]}</h3>
         <Body />
         <p className="preview-note">
-          This chamber is still being built — this is a preview, not the finished room.
+          This chamber is taking form — a glimpse inside, not the finished room.
         </p>
       </div>
     </div>

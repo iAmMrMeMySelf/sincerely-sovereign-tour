@@ -11,7 +11,7 @@ import { COVER_ART, SEAL_ART } from './assets/art'
 const TABS: { id: View; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'oracle', label: 'Oracle' },
-  { id: 'bible', label: 'Family Bible' },
+  { id: 'bible', label: 'Bible' },
   { id: 'journey', label: 'Journey' },
 ]
 
@@ -49,18 +49,22 @@ export default function App() {
             restored to Love. My work is remembrance — ceremonial sound, sovereign identity, and
             the human journey of becoming. iAm Me. Sincerely Sovereign.
           </p>
+          <p className="doorway-plain">
+            A living household archive for remembering who we are, practicing how we love, and
+            preserving what we leave behind.
+          </p>
           <div className="profile-actions">
             <button className="pull-button" type="button" onClick={() => setView('oracle')}>
               Pull Today’s Card
             </button>
-            <button className="save-button" type="button" onClick={() => setView('bible')}>
-              Enter the Codex
+            <button className="save-button ghost-button" type="button" onClick={() => setView('bible')}>
+              Enter the Family Bible
             </button>
           </div>
           <p className="onboarding-note">
-            Both open right here in your browser — no login, nothing to install.{' '}
-            <b>Pull Today’s Card</b> draws your daily oracle; <b>Enter the Codex</b> opens the
-            Family Bible, the household record you can read and export.
+            No login, nothing to install. Pull one card, consider one truth, record one
+            reflection — and as you go deeper, your reflections become part of the larger
+            household record.
           </p>
           <div className="stats-strip" aria-label="The archive at a glance">
             <div className="stat">
@@ -91,6 +95,19 @@ export default function App() {
             {tab.label}
           </button>
         ))}
+        <button
+          type="button"
+          className="tab-link"
+          onClick={() => {
+            setView('home')
+            window.setTimeout(
+              () => document.getElementById('chambers')?.scrollIntoView({ behavior: 'smooth' }),
+              60,
+            )
+          }}
+        >
+          More
+        </button>
       </nav>
 
       <main>

@@ -28,63 +28,63 @@ const CHAMBERS: { id: View; title: string; blurb: string; status: string; glyph:
     glyph: '✦',
     title: 'Daily Oracle',
     blurb: 'Draw from the twenty-four cards of the Oracle Deck of Alignment. No card repeats until the deck is spent.',
-    status: 'Open',
+    status: 'Enter',
   },
   {
     id: 'bible',
     glyph: '❦',
     title: 'Family Bible',
     blurb: 'Six chambers for the household record — pillars, lineage, covenants, and the living archive. Export it as one keepsake page.',
-    status: 'Open',
+    status: 'Enter',
   },
   {
     id: 'journey',
     glyph: '♜',
     title: 'The Journey',
     blurb: 'Five stages from the threshold to the sanctuary, and the four waypoints of the Desert Journey.',
-    status: 'Open',
-  },
-  {
-    id: 'journal',
-    glyph: '✎',
-    title: 'Journal',
-    blurb: 'Every oracle draw and reflection, gathered in order.',
-    status: 'Preview · Read-only',
+    status: 'Enter',
   },
   {
     id: 'rituals',
     glyph: '☾',
     title: 'Rituals',
     blurb: 'The Bedtime Sanctuary — the 72 Angelic Guard on watch around the clock.',
-    status: 'Open',
+    status: 'Enter',
   },
   {
     id: 'tabernacle',
     glyph: '♫',
     title: 'Tabernacle of David',
     blurb: 'The sound chamber — seven chambers walked from the Outer Court to the Holy of Holies. No veil; music, not sacrifice.',
-    status: 'Open',
+    status: 'Enter',
+  },
+  {
+    id: 'journal',
+    glyph: '✎',
+    title: 'Journal',
+    blurb: 'Every oracle draw and reflection, gathered in order.',
+    status: 'Taking Form',
   },
   {
     id: 'deck',
     glyph: '❖',
     title: 'Deck',
     blurb: 'Walk all twenty-four cards sphere by sphere.',
-    status: 'Preview · Read-only',
+    status: 'Taking Form',
   },
   {
     id: 'profiles',
     glyph: '⚜',
     title: 'Profiles',
     blurb: 'Each member of the household — their pillar, their seal, their place in the lineage.',
-    status: 'Preview · Read-only',
+    status: 'Taking Form',
   },
   {
     id: 'sanctuary',
     glyph: '⌂',
     title: 'Sanctuary',
     blurb: 'The quiet room: the Hearth Keeper’s dashboard and the peace of the household at a glance.',
-    status: 'Preview · Read-only',
+    status: 'Taking Form',
   },
 ]
 
@@ -105,7 +105,8 @@ export default function Home({ goTo }: Props) {
           Suno embed, same pattern as the Tabernacle album, with a
           link out to Suno as fallback. */}
       <div className="now-sounding door-sounding">
-        <h2 className="sanctuary-h">Now Sounding at the Door</h2>
+        <h2 className="sanctuary-h">♫ Now Sounding in the House</h2>
+        <p className="hear-codex">Hear the Codex — the writing is doctrine, the practice embodies it, the archive remembers it, the music carries it.</p>
         <p className="now-sounding-meta">
           The Whole Truth · SincerelySovereign · 3:33 · tap to play ·{' '}
           <a href="https://suno.com/s/Tw67k3MWEMMKRhz2" target="_blank" rel="noreferrer">
@@ -127,32 +128,51 @@ export default function Home({ goTo }: Props) {
             loading="lazy"
           />
         </div>
+        <p className="tabernacle-door">
+          <button type="button" className="save-button ghost-button" onClick={() => goTo('tabernacle')}>
+            Enter the Tabernacle →
+          </button>
+        </p>
       </div>
 
-      <div className="chamber-library">
-        <h2>The Chambers</h2>
+      <div className="chamber-library" id="chambers">
+        <h2>Chambers You May Enter</h2>
         <p className="chambers-legend">
-          <b>Open</b> chambers are ready to enter. <b>Preview · Read-only</b> chambers are
-          still being built — tap one to look inside; nothing there needs an account.
+          The House is open. Begin with today’s card, then wander — nothing here needs an
+          account.
         </p>
         <div className="chamber-grid">
-          {CHAMBERS.map((c) => (
+          {CHAMBERS.filter((c) => c.status === 'Enter').map((c) => (
             <button
               key={c.id}
               type="button"
               className="chamber-card art-plate reveal"
-              onClick={() =>
-                PREVIEW_IDS.includes(c.id as PreviewId)
-                  ? setPreview(c.id as PreviewId)
-                  : goTo(c.id)
-              }
+              onClick={() => goTo(c.id)}
             >
-              <img
-                className="plate-bg"
-                src={CHAMBER_ART[c.id]}
-                alt=""
-                loading="lazy"
-              />
+              <img className="plate-bg" src={CHAMBER_ART[c.id]} alt="" loading="lazy" />
+              <span className="plate-scrim" aria-hidden="true" />
+              <span className="chamber-body plate-content">
+                <span className="chamber-medallion" aria-hidden="true">{c.glyph}</span>
+                <span className="chamber-status">{c.status}</span>
+                <span className="chamber-title">{c.title}</span>
+                <span className="chamber-blurb">{c.blurb}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+        <h2>Chambers Taking Form</h2>
+        <p className="chambers-legend">
+          Additional rooms continue to emerge — tap one for a glimpse inside.
+        </p>
+        <div className="chamber-grid">
+          {CHAMBERS.filter((c) => c.status === 'Taking Form').map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              className="chamber-card art-plate reveal"
+              onClick={() => setPreview(c.id as PreviewId)}
+            >
+              <img className="plate-bg" src={CHAMBER_ART[c.id]} alt="" loading="lazy" />
               <span className="plate-scrim" aria-hidden="true" />
               <span className="chamber-body plate-content">
                 <span className="chamber-medallion" aria-hidden="true">{c.glyph}</span>
@@ -179,11 +199,15 @@ export default function Home({ goTo }: Props) {
               <div className="plate-body plate-content">
                 <h3>{p.name}</h3>
                 <p className="entry-meta">{p.subtitle}</p>
-                <p className="entry-text">{p.description}</p>
               </div>
             </article>
           ))}
         </div>
+        <p className="covenant-door">
+          <button type="button" className="save-button ghost-button" onClick={() => goTo('bible')}>
+            Read the Household Covenant →
+          </button>
+        </p>
       </div>
 
       <div className="deck-home">
